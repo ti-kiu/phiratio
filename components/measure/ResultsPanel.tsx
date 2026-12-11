@@ -1,4 +1,8 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { barPositions, type MeasurementRow } from "@/lib/geometry";
+import { track } from "@/lib/analytics";
 import {
   DESIGN_REFERENCE_SENTENCE,
   formatCatalogReference,
@@ -40,6 +44,22 @@ export function ResultsPanel({
   onMouth: (open: boolean) => void;
 }) {
   const grouped = groupsWithRows();
+  const recordedResult = useRef(false);
+
+  useEffect(() => {
+    if (recordedResult.current) return;
+    const ready = rows.filter((row) => row.status !== "empty" && row.value !== null && row.value !== undefined);
+    if (ready.length === 0) return;
+    recordedResult.current = true;
+    const reason = ready
+      .map((row) => {
+        const candidate = (row as MeasurementRow & { reason?: unknown }).reason;
+        return typeof candidate === "string" ? candidate.trim() : "";
+      })
+      .find((value) => value.length > 0);
+    track(reason ? { name: "task_complete", reason } : { name: "task_complete" });
+  }, [rows]);
+
   return (
     <div>
       <label className="text-xs font-semibold tracking-[0.14em] text-muted" htmlFor="measuring-window">
