@@ -54,6 +54,18 @@ const trust = [
   { icon: KeyRound, label: `One-time unlock, ${price.label}` },
 ];
 
+function reportCalculatorStep(name: "task_start" | "task_complete" | "export", reason?: string) {
+  if (typeof window === "undefined") return;
+  track(reason ? { name, reason } : { name });
+  try {
+    const clarity = (window as Window & { clarity?: (action: string, step: string, value?: string) => void }).clarity;
+    clarity?.("event", name);
+    clarity?.("set", "funnel_step", name);
+  } catch {
+    // A blocked tag must not drop the recorded step.
+  }
+}
+
 export function MeasureApp() {
   const inputRef = useRef<HTMLInputElement>(null);
   const photoRef = useRef<PhotoState | null>(null);
@@ -78,6 +90,7 @@ export function MeasureApp() {
   const [dragOver, setDragOver] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const taskCompleted = useRef(false);
 
   useEffect(() => {
     const element = stageRef.current;
@@ -149,6 +162,20 @@ export function MeasureApp() {
     return () => window.removeEventListener("keydown", onKey);
   }, [photo, selected]);
 
+  useEffect(() => {
+    if (!photo || taskCompleted.current) return;
+    const measured = measureAll(landmarks, windowId, mouthOpen);
+    const hasMeasurement = measured.some(
+      (row) => row.status !== "empty" && row.value !== null && row.value !== undefined,
+    );
+    const placementFinished = placementLandmarks.every(
+      (landmark) => Boolean(landmarks[landmark.id]) || skipped.includes(landmark.id),
+    );
+    if (!hasMeasurement && !placementFinished && photo.kind !== "sample") return;
+    taskCompleted.current = true;
+    reportCalculatorStep("task_complete");
+  }, [photo, landmarks, windowId, mouthOpen, skipped]);
+
   function commitPhoto(next: PhotoState | null) {
     const previous = photoRef.current;
     if (previous?.url.startsWith("blob:")) URL.revokeObjectURL(previous.url);
@@ -156,6 +183,8 @@ export function MeasureApp() {
     setPhoto(next);
     setZoom("fit");
     setError(null);
+    taskCompleted.current = false;
+    if (next) reportCalculatorStep("task_start");
   }
 
   function ensureAge(action: () => void) {
@@ -238,6 +267,7 @@ export function MeasureApp() {
     });
     downloadBlob(blob, kind === "preview" ? "phiratio-preview.png" : "phiratio-hd.png");
     track({ name: kind === "preview" ? "export_preview" : "export_hd" });
+    reportCalculatorStep("export");
   }
 
   async function exportPdf() {
@@ -246,6 +276,7 @@ export function MeasureApp() {
     const blob = await buildReportPdf({ windowId, rows, mouthOpen });
     downloadBlob(blob, "phiratio-report.pdf");
     track({ name: "export_pdf" });
+    reportCalculatorStep("export");
   }
 
   async function captureCamera() {
