@@ -41,7 +41,7 @@ export function AnalyticsTags() {
     if (analyticsTags.ga4) {
       const ga4 = analyticsTags.ga4;
       window.dataLayer = window.dataLayer || [];
-      const gtag = function gtag() {
+      const gtag: (...args: unknown[]) => void = function gtag() {
         window.dataLayer?.push(arguments);
       };
       window.gtag = gtag;
