@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EmbedMeasure } from "@/components/measure/EmbedMeasure";
 import { pageMeta, siteUrl } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -45,7 +46,7 @@ const faqs = [
   },
   {
     q: "How do I test my face symmetry for free?",
-    a: "Upload a straight-on still photo in the golden ratio face calculator on this site, place the landmarks, and the three symmetry checks compute side-to-side ratios in your browser. The photo never leaves your device and there is no signup. This is a photo test, not a live camera feed.",
+    a: "Upload a straight-on still photo in the facial symmetry test on this page, place the landmarks, and the three symmetry checks compute side-to-side ratios in your browser. The photo never leaves your device and there is no signup. This is a photo test, not a live camera feed.",
   },
 ];
 
@@ -78,25 +79,23 @@ export default function FaceSymmetryTestPage() {
       <section className="max-w-3xl">
         <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">Face Symmetry Test</h1>
         <p className="mt-5 text-lg leading-8 text-ink">
-          A symmetrical face is one whose two halves match: the same eye widths, brow heights, and mouth-corner
-          positions on each side of the midline. The test below compares those three pairs in a photo you upload and
-          gives you a side-to-side ratio — 1.0 means an exact match.
+          A facial symmetry test checks whether the two halves match: the same eye widths, brow heights, and
+          mouth-corner positions on each side of the midline. This symmetrical face test runs on the photo you upload
+          here and gives you a side-to-side ratio — 1.0 means an exact match.
         </p>
         <p className="mt-4 leading-7 text-muted">
           Most real faces land close to 1.0 but not on it, and that is normal. What the measurement is good for is
           separating true facial asymmetry from camera effects — a turned head can fake a lopsided face.
         </p>
-        <Link
-          className="mt-8 inline-flex items-center justify-center bg-ink px-7 py-3.5 rounded-lg font-semibold text-paper hover:opacity-90 transition"
-          href="/"
-        >
-          Run the free symmetry test &rarr;
-        </Link>
         <p className="mt-3 text-sm text-muted">
-          Upload a still photo in the calculator, place the landmarks, and the ratios are computed in your browser. The
-          photo never leaves your device, and there is no signup.
+          Upload a still photo on this page, place the landmarks, and the ratios are computed in your browser. The photo
+          never leaves your device, and there is no signup.
         </p>
       </section>
+
+      <div className="mt-14">
+        <EmbedMeasure mode="symmetry" />
+      </div>
 
       {/* Diagram: mirrored landmarks on a constructed face outline */}
       <section className="mt-14" aria-hidden="false">
