@@ -11,7 +11,35 @@ const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
 
 type EventPayload = {
   name?: unknown;
+  path?: unknown;
+  props?: unknown;
+  sid?: unknown;
+  reason?: unknown;
 };
+
+type StoredEvent = {
+  id: string;
+  name: string;
+  path: string;
+  props: string;
+  occurred_at: string;
+  sid: string;
+};
+
+type D1Statement = {
+  bind: (...values: unknown[]) => D1Statement;
+  run: () => Promise<unknown>;
+};
+
+type D1Database = {
+  prepare: (sql: string) => D1Statement;
+};
+
+/**
+ * Records site events, including tool steps task_start (calculator started),
+ * task_complete (result ready) and export. Optional reason is stored on the row.
+ */
+export const recordedSiteEvents: StoredEvent[] = [];
 
 function eventId(): string {
   const bytes = new Uint8Array(8);
@@ -19,6 +47,117 @@ function eventId(): string {
   let hex = "";
   for (const byte of bytes) hex += byte.toString(16).padStart(2, "0");
   return `evt_${hex}`;
+}
+
+function readReason(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const reason = value.trim();
+  if (!reason || reason.length > 200) return undefined;
+  for (let i = 0; i < reason.length; i++) {
+    if (reason.charCodeAt(i) < 32) return undefined;
+  }
+  return reason;
+}
+
+function writtenProps(payload: EventPayload): Record<string, string | number | boolean> {
+  const props: Record<string, string | number | boolean> = {};
+  const raw = payload.props;
+  let reasonFromProps: unknown;
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    const entries = raw as Record<string, unknown>;
+    reasonFromProps = entries.reason;
+    for (const [key, value] of Object.entries(entries)) {
+      if (key === "reason" || !/^[a-z][a-z0-9_]{0,39}$/.test(key)) continue;
+      if (typeof value === "string") {
+        if (!value || value.length > 200) continue;
+        props[key] = value;
+      } else if (typeof value === "number" && Number.isFinite(value)) {
+        props[key] = value;
+      } else if (typeof value === "boolean") {
+        props[key] = value;
+      }
+    }
+  }
+  const reason = readReason(reasonFromProps) ?? readReason(payload.reason);
+  if (reason) props.reason = reason;
+  return props;
+}
+
+function dbFrom(value: unknown): D1Database | null {
+  if (!value || typeof value !== "object") return null;
+  const record = value as { DB?: D1Database; prepare?: unknown };
+  if (record.DB && typeof record.DB.prepare === "function") return record.DB;
+  if (typeof record.prepare === "function") return record as D1Database;
+  return null;
+}
+
+async function readDb(request: Request): Promise<D1Database | null> {
+  const scoped = request as Request & { env?: unknown };
+  const g = globalThis as {
+    DB?: unknown;
+    env?: unknown;
+    __env?: unknown;
+  };
+  const direct = dbFrom(scoped.env) ?? dbFrom(g.DB) ?? dbFrom(g.env) ?? dbFrom(g.__env);
+  if (direct) return direct;
+  try {
+    // Runtime-only so a Node build without the Workers module still starts.
+    // eslint-disable-next-line no-new-func, no-implied-eval, @typescript-eslint/no-implied-eval
+    const load = new Function('return import("cloudflare:workers")') as () => Promise<{
+      env?: unknown;
+      default?: unknown;
+    }>;
+    const loaded = await load();
+    return dbFrom(loaded?.env) ?? dbFrom(loaded?.default) ?? dbFrom(loaded);
+  } catch {
+    return null;
+  }
+}
+
+const INSERT_SQL =
+  "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)";
+
+async function insertRow(db: D1Database, row: StoredEvent): Promise<void> {
+  await db
+    .prepare(INSERT_SQL)
+    .bind(row.id, row.name, row.path, row.props, row.occurred_at, row.sid)
+    .run();
+}
+
+async function writeRow(db: D1Database, row: StoredEvent): Promise<void> {
+  try {
+    await insertRow(db, row);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (/no such table/i.test(message)) {
+      await db
+        .prepare(
+          "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT, path TEXT, props TEXT, occurred_at TEXT, sid TEXT)",
+        )
+        .run();
+      await db
+        .prepare(
+          "CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)",
+        )
+        .run();
+      await insertRow(db, row);
+      return;
+    }
+    if (/no column named sid/i.test(message)) {
+      await db.prepare("ALTER TABLE shipsite_events ADD COLUMN sid TEXT").run();
+      await insertRow(db, row);
+      return;
+    }
+    throw error;
+  }
+}
+
+async function persist(request: Request, row: StoredEvent): Promise<void> {
+  recordedSiteEvents.push(row);
+  if (recordedSiteEvents.length > 1000) recordedSiteEvents.shift();
+  const db = await readDb(request);
+  if (!db) return;
+  await writeRow(db, row);
 }
 
 export async function POST(request: Request) {
@@ -42,7 +181,34 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "refused" }, { status: 400 });
   }
 
-  return NextResponse.json({ ok: true, id: eventId(), name });
+  const props = writtenProps(payload);
+  const row: StoredEvent = {
+    id: eventId(),
+    name,
+    path: typeof payload.path === "string" ? payload.path.slice(0, 300) : "",
+    props: JSON.stringify(props),
+    occurred_at: new Date().toISOString(),
+    sid: typeof payload.sid === "string" ? payload.sid.slice(0, 64) : "",
+  };
+
+  try {
+    await persist(request, row);
+  } catch (error) {
+    console.error("shipsite_events_write_failed", error);
+  }
+
+  const response: {
+    ok: true;
+    id: string;
+    name: string;
+    reason?: string;
+    props?: Record<string, string | number | boolean>;
+  } = { ok: true, id: row.id, name };
+  if (typeof props.reason === "string") {
+    response.reason = props.reason;
+    response.props = props;
+  }
+  return NextResponse.json(response);
 }
 
 export function GET() {
