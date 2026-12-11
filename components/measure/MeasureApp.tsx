@@ -66,7 +66,12 @@ function reportCalculatorStep(name: "task_start" | "task_complete" | "export", r
   }
 }
 
-export function MeasureApp() {
+export type MeasureAppProps = {
+  /** When true, render the measure flow without the home page marketing chrome. */
+  embedded?: boolean;
+};
+
+export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
   const inputRef = useRef<HTMLInputElement>(null);
   const photoRef = useRef<PhotoState | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -301,10 +306,14 @@ export function MeasureApp() {
   return (
     <>
       {photo ? (
-        <section className="mx-auto max-w-[1120px] px-4 py-8 min-[900px]:px-12 min-[900px]:py-12">
-          <h1 className="max-w-4xl text-[clamp(2.5rem,5vw,3.5rem)] leading-[1.05] text-ink">{HOME_TITLE}</h1>
-          <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">{HOME_LEAD}</p>
-          <p className="mt-4 font-semibold text-ink">{FREE_LINE}</p>
+        <section className={embedded ? "mx-auto max-w-[1120px]" : "mx-auto max-w-[1120px] px-4 py-8 min-[900px]:px-12 min-[900px]:py-12"} data-measure-embedded={embedded ? "true" : undefined}>
+          {embedded ? null : (
+            <>
+              <h1 className="max-w-4xl text-[clamp(2.5rem,5vw,3.5rem)] leading-[1.05] text-ink">{HOME_TITLE}</h1>
+              <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">{HOME_LEAD}</p>
+              <p className="mt-4 font-semibold text-ink">{FREE_LINE}</p>
+            </>
+          )}
           <p className="mt-6 flex items-start gap-2 rounded-xl bg-[#e9e3d6] px-4 py-3 text-sm leading-6 text-ink">
             <Info className="mt-0.5 shrink-0" aria-hidden="true" size={18} />
             {PHOTO_TIP}
@@ -410,7 +419,7 @@ export function MeasureApp() {
                   <p className="mb-4 text-sm leading-6 text-muted">Drag a point to adjust it. Arrow keys nudge the selected point.</p>
                 )}
                 <ResultsPanel rows={rows} windowId={windowId} onWindow={setWindowId} mouthOpen={mouthOpen} onMouth={setMouthOpen} />
-                <div className="mt-5 grid gap-3">
+                <div className="mt-5 grid gap-3" data-export-gate={embedded ? "true" : undefined}>
                   <Button variant="outline" onClick={() => exportPng("preview")}>
                     Export a preview with watermark
                   </Button>
@@ -428,6 +437,7 @@ export function MeasureApp() {
                         {UNLOCK_NAME}
                       </Link>
                       <p className="text-sm leading-6 text-muted">High-resolution export and the PDF report are part of the one-time unlock.</p>
+                      {embedded ? <p className="text-sm leading-6 text-muted">One-time unlock, {price.label}.</p> : null}
                     </>
                   )}
                 </div>
@@ -437,17 +447,26 @@ export function MeasureApp() {
           {photo.kind === "sample" ? <p className="mt-3 text-sm text-muted">{ARTWORK_CAPTION}</p> : null}
         </section>
       ) : (
-        <section className="mx-auto grid max-w-[1120px] gap-10 px-4 py-10 min-[900px]:px-12 min-[960px]:grid-cols-2 min-[960px]:py-20">
-          <div>
-            <h1 className="text-[clamp(2.7rem,5vw,4rem)] leading-[1.02] text-ink">{HOME_TITLE}</h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-muted">{HOME_LEAD}</p>
-            <p className="mt-5 font-semibold text-ink">{FREE_LINE}</p>
-            <p className="mt-5 hidden min-[960px]:block">
-              <Link href="/templates/" className="text-link underline underline-offset-4">
-                Download free templates
-              </Link>
-            </p>
-          </div>
+        <section
+          className={
+            embedded
+              ? "mx-auto max-w-[1120px]"
+              : "mx-auto grid max-w-[1120px] gap-10 px-4 py-10 min-[900px]:px-12 min-[960px]:grid-cols-2 min-[960px]:py-20"
+          }
+          data-measure-embedded={embedded ? "true" : undefined}
+        >
+          {embedded ? null : (
+            <div>
+              <h1 className="text-[clamp(2.7rem,5vw,4rem)] leading-[1.02] text-ink">{HOME_TITLE}</h1>
+              <p className="mt-5 max-w-xl text-lg leading-8 text-muted">{HOME_LEAD}</p>
+              <p className="mt-5 font-semibold text-ink">{FREE_LINE}</p>
+              <p className="mt-5 hidden min-[960px]:block">
+                <Link href="/templates/" className="text-link underline underline-offset-4">
+                  Download free templates
+                </Link>
+              </p>
+            </div>
+          )}
           <div>
             <div
               className={`rounded-2xl border border-dashed px-5 py-8 text-center min-[960px]:px-8 min-[960px]:py-10 ${dragOver ? "border-gold bg-[#f7f1e2]" : "border-[#c9c2b4] bg-[#f7f4ee]"}`}
@@ -507,23 +526,27 @@ export function MeasureApp() {
               {PRIVACY_NOTE}
             </p>
             <p className="mt-3 text-sm text-ink">{AGE_NOTE}</p>
-            <p className="mt-3 min-[960px]:hidden">
-              <Link href="/templates/" className="text-link underline underline-offset-4">
-                Download free templates
-              </Link>
-            </p>
+            {embedded ? null : (
+              <p className="mt-3 min-[960px]:hidden">
+                <Link href="/templates/" className="text-link underline underline-offset-4">
+                  Download free templates
+                </Link>
+              </p>
+            )}
           </div>
-          <ul className="grid grid-cols-1 gap-4 border-t border-line pt-6 text-sm text-muted min-[721px]:grid-cols-2 min-[960px]:col-span-2 min-[960px]:grid-cols-4">
-            {trust.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.label} className="flex items-center justify-center gap-2 whitespace-nowrap text-center">
-                  <Icon size={15} aria-hidden="true" />
-                  {item.label}
-                </li>
-              );
-            })}
-          </ul>
+          {embedded ? null : (
+            <ul className="grid grid-cols-1 gap-4 border-t border-line pt-6 text-sm text-muted min-[721px]:grid-cols-2 min-[960px]:col-span-2 min-[960px]:grid-cols-4">
+              {trust.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.label} className="flex items-center justify-center gap-2 whitespace-nowrap text-center">
+                    <Icon size={15} aria-hidden="true" />
+                    {item.label}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </section>
       )}
 
