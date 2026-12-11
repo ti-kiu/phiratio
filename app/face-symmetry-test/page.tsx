@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pageMeta, siteUrl } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Symmetrical Face Test — What It Measures and How",
+  title: "Face Symmetry Test — Check Your Facial Symmetry From a Photo",
   description:
     "A symmetrical face means the two halves match in width and height. Take the free in-browser test, see the three mirror checks, and why exact matches are rare.",
   path: "/face-symmetry-test/",
@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: "How do I test my face symmetry for free?",
-    a: "Use the golden ratio face calculator on this site: load a straight-on photo, place the landmarks, and the three symmetry checks compute side-to-side ratios in your browser. The photo never leaves your device and there is no signup.",
+    a: "Upload a straight-on still photo in the golden ratio face calculator on this site, place the landmarks, and the three symmetry checks compute side-to-side ratios in your browser. The photo never leaves your device and there is no signup. This is a photo test, not a live camera feed.",
   },
 ];
 
@@ -79,8 +79,8 @@ export default function FaceSymmetryTestPage() {
         <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">Face Symmetry Test</h1>
         <p className="mt-5 text-lg leading-8 text-ink">
           A symmetrical face is one whose two halves match: the same eye widths, brow heights, and mouth-corner
-          positions on each side of the midline. The test below compares those three pairs in a photo and gives you a
-          side-to-side ratio — 1.0 means an exact match.
+          positions on each side of the midline. The test below compares those three pairs in a photo you upload and
+          gives you a side-to-side ratio — 1.0 means an exact match.
         </p>
         <p className="mt-4 leading-7 text-muted">
           Most real faces land close to 1.0 but not on it, and that is normal. What the measurement is good for is
@@ -92,7 +92,10 @@ export default function FaceSymmetryTestPage() {
         >
           Run the free symmetry test &rarr;
         </Link>
-        <p className="mt-3 text-sm text-muted">Works in your browser. No upload, no signup.</p>
+        <p className="mt-3 text-sm text-muted">
+          Upload a still photo in the calculator, place the landmarks, and the ratios are computed in your browser. The
+          photo never leaves your device, and there is no signup.
+        </p>
       </section>
 
       {/* Diagram: mirrored landmarks on a constructed face outline */}
@@ -129,7 +132,7 @@ export default function FaceSymmetryTestPage() {
       </section>
 
       <section className="mt-16">
-        <h2 className="text-3xl text-ink">The three mirror checks</h2>
+        <h2 className="text-3xl text-ink">How a symmetrical face is measured</h2>
         <p className="mt-3 max-w-2xl leading-7 text-muted">
           Left and right mean the side that appears on the left or right of the image, not the subject&rsquo;s
           anatomical left or right. Height checks are taken after rotating the measurement frame so the eye line is horizontal.
@@ -181,9 +184,9 @@ export default function FaceSymmetryTestPage() {
       </section>
 
       <section className="mt-16 grid gap-4 sm:grid-cols-3">
-        <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/golden-ratio-face-examples/">
-          <h2 className="text-lg text-ink">Golden ratio face examples</h2>
-          <p className="mt-2 text-sm leading-6 text-muted">Where the golden ratio and its companion checks actually show up in a face — with honest limits.</p>
+        <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/facial-thirds-test/">
+          <h2 className="text-lg text-ink">Facial thirds test</h2>
+          <p className="mt-2 text-sm leading-6 text-muted">Upper, middle, and lower thirds — the vertical bands that sit beside the mirror checks.</p>
         </Link>
         <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/templates/">
           <h2 className="text-lg text-ink">Free face templates</h2>

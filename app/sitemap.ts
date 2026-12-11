@@ -4,12 +4,14 @@ import { siteUrl } from "@/lib/seo";
 const paths = [
   "/",
   "/face-symmetry-test/",
+  "/facial-thirds-test/",
   "/face-shape-guide/",
   "/golden-ratio-face-examples/",
   "/templates/",
   "/pricing/",
   "/privacy/",
   "/terms/",
+  "/about/",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -39,29 +39,59 @@ const steps = [
   {
     tool: "Canva",
     how: [
-      "Place your photo on the canvas and crop it square-ish around the head.",
-      "Upload the transparent PNG, drop it on top, and stretch it to the photo's face height.",
-      "Set the overlay image transparency to about 50% so landmarks stay visible underneath.",
-      "Align the grid's center line with the nose and the horizontal guides with the eye, nose, and mouth lines.",
+      "Download the transparent PNG from this page. In Canva, open or create a design and add your photo with Uploads.",
+      "Upload the PNG the same way and drag it from Uploads onto the page, above the photo.",
+      "With the grid selected, use the Transparency control in the editor toolbar and lower it to about 50% so the photo shows through.",
+      "Drag a corner handle to resize the grid until it spans the face from the top of the forehead to the chin. Drag from a corner, not a side, so the grid keeps its proportions.",
+      "Line up the grid’s vertical center line with the middle of the nose, then nudge it until the horizontal guides sit near the eye, nose, and mouth lines.",
     ],
   },
   {
     tool: "Figma",
     how: [
-      "Drop the SVG onto the frame — it stays crisp at any size.",
-      "Put the photo in a frame behind it and lock the photo layer.",
-      "Use Figma's opacity slider (right side) on the grid layer to dim it.",
-      "Smart guides snap the grid's center line to the philtrum automatically while you drag.",
+      "Place your photo on the canvas (drag the file in, or use the place-image command).",
+      "Drag the SVG onto the canvas. SVG is a vector, so it stays sharp at any size. The PNG works too.",
+      "In the Layers panel, keep the grid above the photo. Lock the photo layer so it does not move while you adjust the grid.",
+      "Select the grid and lower its opacity in the Appearance section of the right-hand panel, to about 50%.",
+      "Resize the grid from a corner while keeping its proportions, then align its center line with the nose and its horizontal guides with the eye, nose, and mouth lines.",
     ],
   },
   {
     tool: "Photoshop",
     how: [
-      "Open the photo, then File → Place Embedded and choose the PNG or SVG.",
-      "Set the grid layer's blend mode to Normal and opacity to around 50%.",
-      "Free-transform (Cmd/Ctrl+T) so the top and bottom of the grid meet the hairline or visible forehead and the chin.",
-      "Toggle the grid layer's eye icon to flip between the plain photo and the checked version.",
+      "Open your photo, then choose File → Place Embedded and select the PNG or SVG. Press Enter to confirm the placement.",
+      "The placed file becomes its own layer above the photo. Lower that layer’s opacity to about 50% in the Layers panel.",
+      "Press Ctrl+T (Windows) or Cmd+T (Mac) for Free Transform. Drag a corner handle while keeping the proportions locked so the grid is not stretched.",
+      "Scale and move the grid until it spans the face from the top of the forehead to the chin, with its center line on the nose. Press Enter to apply.",
+      "Click the eye icon next to the grid layer to switch between the plain photo and the overlay.",
     ],
+  },
+];
+
+const useCases = [
+  {
+    img: "/templates/use-cases/usecase-front-grid-overlay.png",
+    width: 600,
+    height: 742,
+    title: "Portrait drawing and proportion checks",
+    text: "Lay the front grid over a straight-on photo or sketch. The outline and the horizontal guides show where the brow, eye, nose, and mouth lines fall in the construction, so you can compare your drawing with the grid one line at a time.",
+    alt: "Front golden ratio grid from the SVG template overlaid on the PhiRatio constructed sample face diagram",
+  },
+  {
+    img: "/templates/use-cases/usecase-thirds-fifths-overlay.png",
+    width: 600,
+    height: 742,
+    title: "Sketching with thirds and fifths",
+    text: "The thirds-and-fifths grid divides the height into three bands and the width into five columns. It is the classical drawing layout, useful for placing features quickly before you refine a portrait.",
+    alt: "Thirds and fifths grid overlaid on the PhiRatio constructed sample face diagram",
+  },
+  {
+    img: "/templates/use-cases/usecase-side-profile-grid.png",
+    width: 600,
+    height: 882,
+    title: "Profile drawing and layout",
+    text: "The side grid traces a profile outline with horizontal guides. Use it as a reference for profile sketches, character design, or checking the outline of a side-view photo in an editor.",
+    alt: "Side-profile golden ratio grid from the SVG template, with a profile outline and three horizontal guides",
   },
 ];
 
@@ -72,7 +102,7 @@ const faqs = [
   },
   {
     q: "What is the difference between PNG and SVG?",
-    a: "PNG is a transparent bitmap that works in any editor, phone, or slide app. SVG is the same drawing as vector paths, so it stays sharp at print sizes and recolors easily in design tools.",
+    a: "PNG is a transparent bitmap that works in any editor, phone, or slide app. SVG is a vector file, so it stays sharp at print sizes and recolors easily in design tools. In this library the two files are not identical drawings: the SVG files include the face-outline construction, while the PNG files are plain line grids.",
   },
   {
     q: "Which template should I start with?",
@@ -143,11 +173,79 @@ export default function TemplatesPage() {
         ))}
       </div>
 
+      <section className="mt-16">
+        <h2 className="text-3xl text-ink">Ways to use the grids</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-muted">
+          The first two examples place an SVG grid over the constructed sample diagram used by the calculator. The third
+          shows the side grid from the SVG file on its own. They illustrate how a grid sits on a face; they are not
+          measurements. The thumbnails in the download cards above are the PNG files, which are plain line grids.
+        </p>
+        <div className="mt-8 grid gap-8 lg:grid-cols-3">
+          {useCases.map((u) => (
+            <figure key={u.img} className="flex flex-col">
+              <div className="overflow-hidden rounded-2xl border border-line">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={u.img} alt={u.alt} width={u.width} height={u.height} className="h-auto w-full" loading="lazy" />
+              </div>
+              <figcaption className="mt-4">
+                <h3 className="text-xl text-ink">{u.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{u.text}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">PNG and SVG formats</h2>
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
+            <caption className="mb-2 text-left text-muted">
+              Both formats are 900 × 1200 pixels in size, with a transparent background.
+            </caption>
+            <thead>
+              <tr className="border-b border-line text-ink">
+                <th className="py-2 pr-4 font-semibold"> </th>
+                <th className="py-2 pr-4 font-semibold">Transparent PNG</th>
+                <th className="py-2 pr-4 font-semibold">SVG</th>
+              </tr>
+            </thead>
+            <tbody className="text-ink">
+              <tr className="border-b border-line">
+                <th className="py-2 pr-4 font-medium">File type</th>
+                <td className="py-2 pr-4">Bitmap image with transparency (RGBA)</td>
+                <td className="py-2 pr-4">Vector drawing made of lines and curves</td>
+              </tr>
+              <tr className="border-b border-line">
+                <th className="py-2 pr-4 font-medium">Scaling</th>
+                <td className="py-2 pr-4">Sharp at its original size; can soften if enlarged far beyond 900 × 1200</td>
+                <td className="py-2 pr-4">Stays sharp at any size, including print</td>
+              </tr>
+              <tr className="border-b border-line">
+                <th className="py-2 pr-4 font-medium">Drawing</th>
+                <td className="py-2 pr-4">Plain light-gray line grid</td>
+                <td className="py-2 pr-4">Gold line grid with a face-outline construction</td>
+              </tr>
+              <tr className="border-b border-line">
+                <th className="py-2 pr-4 font-medium">Good for</th>
+                <td className="py-2 pr-4">Canva, phone and slide apps, quick overlays</td>
+                <td className="py-2 pr-4">Figma, Illustrator, and recoloring the lines</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 leading-7 text-muted">
+          Scale either file from a corner so it keeps its proportions. Stretching the width or the height on its own
+          changes the ratios the grid was drawn with.
+        </p>
+      </section>
+
       <section className="mt-16 max-w-3xl">
         <h2 className="text-3xl text-ink">How to overlay a template on a photo</h2>
         <p className="mt-3 leading-7 text-muted">
-          Every method below needs one transparent PNG and whatever app you already have. No installation, no upload —
-          the work happens on your own device.
+          Each method below needs one downloaded file and an app you already have. No installation and no upload to
+          PhiRatio — the work happens on your own device. Menu names can differ slightly between app versions; look for
+          the same control if a label has moved.
         </p>
         {steps.map((s) => (
           <div key={s.tool} className="mt-8">

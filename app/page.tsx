@@ -1,4 +1,5 @@
 import { FaqList } from "@/components/FaqList";
+import { HomeExplain } from "@/components/home/HomeExplain";
 import { HomeGuides } from "@/components/home/HomeGuides";
 import { MeasureApp } from "@/components/measure/MeasureApp";
 import { HOME_META_DESCRIPTION, HOME_META_TITLE } from "@/lib/copy";
@@ -46,6 +47,7 @@ export default function HomePage() {
     <main>
       <MeasureApp />
       <HomeGuides />
+      <HomeExplain />
       <FaqList />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </main>

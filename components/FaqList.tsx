@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getFaqItems } from "@/lib/faq";
 import { measurements, windowTableRows } from "@/lib/measurements";
 
@@ -13,7 +14,18 @@ export function FaqList() {
         {items.map((item) => (
           <details key={item.id} className="group py-4" open>
             <summary className="cursor-pointer text-lg font-semibold text-ink">{item.question}</summary>
-            <p className="mt-3 max-w-3xl leading-7 text-muted">{item.answer}</p>
+            <p className="mt-3 max-w-3xl leading-7 text-muted">
+              {item.answer}
+              {item.id === "free" ? (
+                <>
+                  {" "}
+                  <Link href="/templates/" className="text-link underline underline-offset-4">
+                    Download the free templates
+                  </Link>
+                  .
+                </>
+              ) : null}
+            </p>
             {item.id === "references" ? (
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
