@@ -204,12 +204,21 @@ export default function FaceShapeGuidePage() {
             <strong>Forehead width</strong> — temple to temple across the widest part of the forehead.
           </li>
           <li>
-            <strong>Jaw width</strong> — corner to corner, the widest point of the lower third.
+            <strong>Jaw width</strong> — corner to corner, the widest point of the{" "}
+            <Link href="/facial-thirds-test/" className="text-link underline underline-offset-4">
+              lower third
+            </Link>
+            .
           </li>
         </ol>
         <p className="mt-5 leading-7 text-muted">
           Then one visual check: is the back corner of the jaw an angle (square) or a curve (everything else)? Four
-          numbers plus that one answer cover all seven shapes.
+          numbers plus that one answer cover all seven shapes. If one side of the face looks clearly different from the
+          other,{" "}
+          <Link href="/face-symmetry-test/" className="text-link underline underline-offset-4">
+            check the left-right pairs first
+          </Link>{" "}
+          — a turned head can throw the width measurements off.
         </p>
       </section>
 
@@ -290,9 +299,9 @@ export default function FaceShapeGuidePage() {
           <h2 className="text-lg text-ink">Face calculator</h2>
           <p className="mt-2 text-sm leading-6 text-muted">Place landmarks on one photo and get all four measurements plus eleven ratio checks.</p>
         </Link>
-        <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/golden-ratio-face-examples/">
-          <h2 className="text-lg text-ink">Golden ratio face examples</h2>
-          <p className="mt-2 text-sm leading-6 text-muted">The proportion grid behind shape analysis — worked examples with honest limits.</p>
+        <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/facial-thirds-test/">
+          <h2 className="text-lg text-ink">Facial thirds test</h2>
+          <p className="mt-2 text-sm leading-6 text-muted">Upper, middle, and lower thirds — useful when shape reads hinge on the lower third.</p>
         </Link>
         <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/face-symmetry-test/">
           <h2 className="text-lg text-ink">Symmetry test</h2>

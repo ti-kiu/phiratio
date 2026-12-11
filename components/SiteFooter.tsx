@@ -13,6 +13,9 @@ export function SiteFooter() {
           </a>
         </p>
         <nav aria-label="Guides" className="flex flex-wrap gap-x-4 gap-y-2">
+          <Link href="/facial-thirds-test/" className="text-link underline underline-offset-4">
+            Facial Thirds Test
+          </Link>
           <Link href="/face-symmetry-test/" className="text-link underline underline-offset-4">
             Face Symmetry Test
           </Link>
@@ -24,6 +27,9 @@ export function SiteFooter() {
           </Link>
         </nav>
         <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-2">
+          <Link href="/about/" className="text-link underline underline-offset-4">
+            About
+          </Link>
           <Link href="/privacy/" className="text-link underline underline-offset-4">
             Privacy
           </Link>

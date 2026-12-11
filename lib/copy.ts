@@ -3,7 +3,7 @@ export const ARTWORK_CAPTION =
 
 export const HOME_TITLE = "Golden Ratio Face Calculator";
 
-export const HOME_META_TITLE = "Golden Ratio Face Calculator — Free Grid Overlay & Template";
+export const HOME_META_TITLE = "Golden Ratio Face Calculator";
 
 export const HOME_META_DESCRIPTION =
   "Measure facial proportions with a golden ratio face grid. Upload a photo — it never leaves your browser. Free SVG and PNG templates.";

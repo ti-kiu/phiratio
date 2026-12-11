@@ -14,11 +14,13 @@ type IndexPath =
   | "/"
   | "/templates/"
   | "/face-symmetry-test/"
+  | "/facial-thirds-test/"
   | "/face-shape-guide/"
   | "/golden-ratio-face-examples/"
   | "/pricing/"
   | "/privacy/"
-  | "/terms/";
+  | "/terms/"
+  | "/about/";
 
 export function pageMeta(input: { title: string; description: string; path: IndexPath }): Metadata {
   const url = input.path === "/" ? `${siteUrl}/` : `${siteUrl}${input.path}`;

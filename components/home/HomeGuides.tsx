@@ -23,6 +23,11 @@ const steps = [
 
 const guides = [
   {
+    href: "/facial-thirds-test/",
+    h3: "Facial thirds test",
+    body: "Upper, middle, and lower thirds from a still photo — and the mid-face to lower-face check.",
+  },
+  {
     href: "/face-symmetry-test/",
     h3: "Face symmetry test",
     body: "What the left-right mirror pairs actually measure, and why exact symmetry is rare.",
@@ -59,11 +64,23 @@ export function HomeGuides() {
             </div>
           ))}
         </div>
+        <p className="mt-5 max-w-3xl leading-7 text-muted">
+          The left-right rows in that table are the three mirror checks. If you want to see what each pair means before
+          you run them,{" "}
+          <Link href="/face-symmetry-test/" className="text-link underline underline-offset-4">
+            read how the symmetry test measures each pair
+          </Link>
+          . The vertical thirds and fifths rows — including mid-face over lower-face — are covered in the{" "}
+          <Link href="/facial-thirds-test/" className="text-link underline underline-offset-4">
+            facial thirds test
+          </Link>
+          .
+        </p>
       </section>
 
       <section className="mx-auto max-w-[1120px] px-4 pb-16 min-[900px]:px-12">
         <h2 className="text-3xl text-ink">Guides and tools</h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {guides.map((g) => (
             <Link key={g.href} href={g.href} className="block rounded-2xl border border-line p-5 bg-white hover:border-ink transition">
               <h3 className="text-lg text-ink">{g.h3}</h3>
