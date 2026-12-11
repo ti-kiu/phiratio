@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EmbedMeasure } from "@/components/measure/EmbedMeasure";
 import { pageMeta, siteUrl } from "@/lib/seo";
 import { formatReference, PHI, rowById } from "@/lib/measurements";
 
@@ -90,7 +91,7 @@ export default function FacialThirdsTestPage() {
         <p className="mt-5 text-lg leading-8 text-ink">
           Facial thirds divide a face into upper, middle, and lower bands — hairline or visible forehead to brow, brow to
           the base of the nose, and nose base to chin. This test checks those bands on a still photo you upload and
-          compares mid-face height to lower-face height against a thirds guide of 1.0.
+          compares mid-face height to lower-face height — the midface to lower face ratio — against a thirds guide of 1.0.
         </p>
         <p className="mt-4 leading-7 text-muted">
           The work happens in your browser. The photo never leaves your device, and there is no signup. This is a photo
@@ -98,7 +99,7 @@ export default function FacialThirdsTestPage() {
         </p>
         <Link
           className="mt-8 inline-flex items-center justify-center bg-ink px-7 py-3.5 rounded-lg font-semibold text-paper hover:opacity-90 transition"
-          href="/"
+          href="#measure-embed"
         >
           Run the free facial thirds test &rarr;
         </Link>
@@ -106,6 +107,10 @@ export default function FacialThirdsTestPage() {
           Upload a still photo in the calculator, place the landmarks, and the ratios are computed in your browser.
         </p>
       </section>
+
+      <div className="mt-12">
+        <EmbedMeasure mode="thirds" />
+      </div>
 
       {/* Diagram: three vertical thirds on a constructed face outline */}
       <section className="mt-14" aria-hidden="false">
