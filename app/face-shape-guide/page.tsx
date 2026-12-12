@@ -5,7 +5,7 @@ import { pageMeta, siteUrl } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Face Shape Guide — Square, Oval, Diamond & How to Tell",
   description:
-    "Find your face shape with four measurements: the exact tests that separate square, oval, diamond, round, and heart faces, from one straight-on photo.",
+    "Face shape guide for how to tell face shape. Read face length, cheek width, forehead width, and jaw width from existing landmarks, then match a square oval diamond round heart face on this page.",
   path: "/face-shape-guide/",
 });
 
@@ -145,7 +145,7 @@ const jsonLd = {
       "@type": "WebPage",
       name: "Face Shape Guide — Square, Oval, Diamond & How to Tell",
       description:
-        "The four measurements that separate the seven standard face shapes, with per-shape identification markers and a free in-browser photo check.",
+        "Read face length, cheek width, forehead width, and jaw width from existing landmarks, then match one of seven face shapes on this page.",
       url: `${siteUrl}/face-shape-guide/`,
       publisher: { "@type": "Organization", name: "PhiRatio", url: siteUrl },
     },
@@ -168,37 +168,42 @@ export default function FaceShapeGuidePage() {
       <section className="max-w-3xl">
         <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">Face Shape Guide</h1>
         <p className="mt-5 text-lg leading-8 text-ink">
-          There are only four numbers you need: face length, cheekbone width, forehead width, and jaw width. Which one
-          is largest — and whether your jaw is angular or soft — decides your shape. This guide maps all seven standard
-          shapes to those measurements and shows where the look-alikes get confused.
+          This face shape guide is how to tell face shape from landmarks the site tool already places. Read face
+          length, cheek width, forehead width, and jaw width, then match a square oval diamond round heart face — or
+          oblong or triangle — on this page.
         </p>
         <p className="mt-4 leading-7 text-muted">
-          Most shape quizzes judge by eye and get it wrong on the look-alike pairs (square/round, oval/diamond,
-          heart/diamond). Measuring from one straight-on photo settles them, and the free calculator below does exactly
-          that — no upload, no signup.
+          Square, oval, diamond, round, and heart faces are the shapes people mix up by eye. Which width is largest,
+          and whether the jaw corner is an angle or a curve, decides the match. The match stays here. This page does
+          not score attractiveness and does not add a second calculator.
         </p>
-        <Link
-          className="mt-8 inline-flex items-center justify-center bg-ink px-7 py-3.5 rounded-lg font-semibold text-paper hover:opacity-90 transition"
-          href="/"
-        >
-          Measure your face from a photo &rarr;
-        </Link>
       </section>
 
-      {/* The four measurements */}
-      <section className="mt-16 max-w-3xl">
-        <h2 className="text-3xl text-ink">The four measurements</h2>
+      <section className="mt-16 max-w-3xl" id="upload-four-widths">
+        <h2 className="text-3xl text-ink">Upload and read the four widths first</h2>
         <p className="mt-3 leading-7 text-muted">
-          All of these come from one straight-on, eye-level photo. The calculator places landmarks on the photo and
-          reads each line.
+          Upload one straight-on, eye-level photo in the site measure tool and place the existing landmarks. Read the
+          four widths from those points before you name a shape.
         </p>
+        <div id="site-tool-slot" data-tool-handoff="measure" className="mt-6 rounded-2xl border border-line bg-white p-6">
+          <p className="leading-7 text-ink">
+            The measure tool is the only upload step. Place the landmarks it already asks for, then read face length,
+            cheek width, forehead width, and jaw width from those points. This page does not open a second tool.
+          </p>
+          <Link
+            className="mt-5 inline-flex items-center justify-center bg-ink px-7 py-3.5 rounded-lg font-semibold text-paper hover:opacity-90 transition"
+            href="/"
+          >
+            Open the measure tool &rarr;
+          </Link>
+        </div>
         <ol className="mt-5 space-y-3 leading-7 list-decimal pl-5 text-ink">
           <li>
             <strong>Face length</strong> — down the midline from the hairline to the tip of the chin.
           </li>
           <li>
-            <strong>Cheekbone width</strong> — the widest point of the mid-face, usually just under the outer corners of
-            the eyes.
+            <strong>Cheek width</strong> — the widest point of the mid-face, usually just under the outer corners of
+            the eyes. The tool&rsquo;s face-width landmarks are this span.
           </li>
           <li>
             <strong>Forehead width</strong> — temple to temple across the widest part of the forehead.
@@ -222,9 +227,74 @@ export default function FaceShapeGuidePage() {
         </p>
       </section>
 
-      {/* Per-shape sections */}
-      <section className="mt-16">
-        <h2 className="text-3xl text-ink">The seven face shapes</h2>
+      <section className="mt-16 max-w-3xl" id="ratio-rows">
+        <h2 className="text-3xl text-ink">Which ratio rows already show those widths</h2>
+        <p className="mt-3 leading-7 text-muted">
+          Do not start another calculator. The same landmarks already feed the measure tool&rsquo;s ratio rows, and
+          those rows already show the widths you need for this face shape guide.
+        </p>
+        <ul className="mt-5 space-y-3 leading-7 list-disc pl-5 text-ink">
+          <li>
+            <strong>Face length</strong> is the vertical span in the face length / face width row. Read the length from
+            that row, not from a new line.
+          </li>
+          <li>
+            <strong>Cheek width</strong> is the face-width span in that same row, and in the rows that already divide
+            by face width: outer-eye width / face width, and face width / five eye widths.
+          </li>
+          <li>
+            <strong>Forehead width</strong> is the temple-to-temple span on the landmarks those rows already use. It is
+            not a separate quiz measurement.
+          </li>
+          <li>
+            <strong>Jaw width</strong> is the jaw-corner span on the same landmark set. The lower-face rows use that
+            region; read the width from the placed jaw points.
+          </li>
+        </ul>
+        <p className="mt-5 leading-7 text-muted">
+          Bring those four readings back here. The rows compare proportions. They do not name the shape, and they do
+          not turn the photo into a score.
+        </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl" id="look-alike-pairs">
+        <h2 className="text-3xl text-ink">How the three look-alike pairs split</h2>
+        <p className="mt-3 leading-7 text-muted">
+          Square and round, oval and diamond, and heart and diamond can share a width. One check splits each pair
+          once you have already read the four widths.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[34rem] border-collapse text-left">
+            <thead>
+              <tr className="border-b border-line text-ink">
+                <th className="py-3 pr-4 font-semibold">Pair</th>
+                <th className="py-3 pr-4 font-semibold">The single test that separates them</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { pair: "Square vs round", test: "Jaw corner: angle = square, curve = round. The measurements are otherwise nearly identical." },
+                { pair: "Oval vs diamond", test: "Forehead width: oval stays fairly full at the temples, diamond pinches narrow. Both have a soft jaw." },
+                { pair: "Heart vs diamond", test: "Where the widest point sits: temples = heart, cheekbone arch = diamond. Both taper to a pointed chin." },
+              ].map((row) => (
+                <tr key={row.pair} className="border-b border-line align-top">
+                  <td className="py-3 pr-4 font-semibold text-ink whitespace-nowrap">{row.pair}</td>
+                  <td className="py-3 pr-4 leading-7 text-muted">{row.test}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="mt-16" id="read-shape-here">
+        <h2 className="text-3xl text-ink">Read the shape here, do not leave for a score</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-muted">
+          Match the seven face shapes on this page from the four widths you already read. Oval, square, diamond, round,
+          oblong, heart, and triangle are the whole set. A square oval diamond round heart face is named here by those
+          widths, not by leaving for an attractiveness score.
+        </p>
+        <h3 className="mt-8 text-2xl text-ink">The seven face shapes</h3>
         <div className="mt-6 space-y-10">
           {shapes.map((s) => (
             <article key={s.id} id={s.id} className="rounded-2xl border border-line p-6 md:p-8 bg-white">
@@ -252,33 +322,6 @@ export default function FaceShapeGuidePage() {
               <p className="mt-5 leading-7 text-muted">{s.notes}</p>
             </article>
           ))}
-        </div>
-      </section>
-
-      {/* Confusion table */}
-      <section className="mt-16 max-w-3xl">
-        <h2 className="text-3xl text-ink">The three look-alike pairs</h2>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[34rem] border-collapse text-left">
-            <thead>
-              <tr className="border-b border-line text-ink">
-                <th className="py-3 pr-4 font-semibold">Pair</th>
-                <th className="py-3 pr-4 font-semibold">The single test that separates them</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                { pair: "Square vs round", test: "Jaw corner: angle = square, curve = round. The measurements are otherwise nearly identical." },
-                { pair: "Oval vs diamond", test: "Forehead width: oval stays fairly full at the temples, diamond pinches narrow. Both have a soft jaw." },
-                { pair: "Heart vs diamond", test: "Where the widest point sits: temples = heart, cheekbone arch = diamond. Both taper to a pointed chin." },
-              ].map((row) => (
-                <tr key={row.pair} className="border-b border-line align-top">
-                  <td className="py-3 pr-4 font-semibold text-ink whitespace-nowrap">{row.pair}</td>
-                  <td className="py-3 pr-4 leading-7 text-muted">{row.test}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
       </section>
 
