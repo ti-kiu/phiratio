@@ -464,7 +464,7 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
               <p className="mt-5 font-semibold text-ink">{FREE_LINE}</p>
               <p className="mt-5 hidden min-[960px]:block">
                 <Link href="/templates/" className="text-link underline underline-offset-4">
-                  Download free templates
+                  Golden ratio face templates
                 </Link>
               </p>
             </div>
@@ -531,7 +531,7 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
             {embedded ? null : (
               <p className="mt-3 min-[960px]:hidden">
                 <Link href="/templates/" className="text-link underline underline-offset-4">
-                  Download free templates
+                  Golden ratio face templates
                 </Link>
               </p>
             )}
