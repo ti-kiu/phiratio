@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import sample from "@/data/sample-face.json";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { AGE_NOTE, ARTWORK_CAPTION, DROP_FORMATS, DROP_LEAD_FINE, DROP_LEAD_TOUCH, FREE_LINE, HOME_LEAD, HOME_TITLE, PHOTO_TIP, PRIVACY_NOTE } from "@/lib/copy";
+import { AGE_NOTE, ARTWORK_CAPTION, DROP_FORMATS, DROP_LEAD_FINE, DROP_LEAD_TOUCH, FREE_LINE, HOME_DEFINITION, HOME_LEAD, HOME_TITLE, PHOTO_TIP, PRIVACY_NOTE } from "@/lib/copy";
 import { PhotoReadError, readPhotoFile } from "@/lib/decode-image";
 import { measureAll, referenceGrid, type LandmarkMap } from "@/lib/geometry";
 import { AGE_STORAGE_KEY, readLicense, subscribeLicense } from "@/lib/license";
@@ -311,6 +311,7 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
             <>
               <h1 className="max-w-4xl text-[clamp(2.5rem,5vw,3.5rem)] leading-[1.05] text-ink">{HOME_TITLE}</h1>
               <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">{HOME_LEAD}</p>
+              <p className="mt-4 max-w-3xl text-base leading-7 text-muted">{HOME_DEFINITION}</p>
               <p className="mt-4 font-semibold text-ink">{FREE_LINE}</p>
             </>
           )}
@@ -459,6 +460,7 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
             <div>
               <h1 className="text-[clamp(2.7rem,5vw,4rem)] leading-[1.02] text-ink">{HOME_TITLE}</h1>
               <p className="mt-5 max-w-xl text-lg leading-8 text-muted">{HOME_LEAD}</p>
+              <p className="mt-5 max-w-xl text-base leading-7 text-muted">{HOME_DEFINITION}</p>
               <p className="mt-5 font-semibold text-ink">{FREE_LINE}</p>
               <p className="mt-5 hidden min-[960px]:block">
                 <Link href="/templates/" className="text-link underline underline-offset-4">
