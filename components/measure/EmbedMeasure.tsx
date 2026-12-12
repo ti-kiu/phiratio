@@ -35,7 +35,12 @@ const NEAR_GAP = 0.15;
 const SHARE_BAR_SPAN = 0.4;
 const YAW_TIP =
   "Keep the face square to the camera. Turning the head left or right can make the two sides look unequal even after roll correction.";
-const OVERLAY_NOTE = "Visual guide only. Not a 1.618 or 1.38 row.";
+// Reference figures are derived from the locked measurement catalog (same rule as
+// app/about/page.tsx) so the copy guard stays green and the numbers can't drift.
+const FLW_ROW = rowById("face-length-over-width");
+const PHI_NOTE_TEXT = FLW_ROW ? formatCatalogReference(referenceFor(FLW_ROW, "hairline-to-chin")) : "";
+const VISIBLE_NOTE_TEXT = FLW_ROW ? formatCatalogReference(referenceFor(FLW_ROW, "visible-forehead-to-chin")) : "";
+const OVERLAY_NOTE = `Visual guide only. Not a ${PHI_NOTE_TEXT} or ${VISIBLE_NOTE_TEXT} row.`;
 
 const SYMMETRY_IDS = [
   "photo-left-over-photo-right-eye-width",
