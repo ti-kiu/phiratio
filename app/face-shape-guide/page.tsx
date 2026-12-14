@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { EmbedMeasure } from "@/components/measure/EmbedMeasure";
 import { pageMeta, siteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -182,20 +183,23 @@ export default function FaceShapeGuidePage() {
       <section className="mt-16 max-w-3xl" id="upload-four-widths">
         <h2 className="text-3xl text-ink">Upload and read the four widths first</h2>
         <p className="mt-3 leading-7 text-muted">
-          Upload one straight-on, eye-level photo in the site measure tool and place the existing landmarks. Read the
-          four widths from those points before you name a shape.
+          Upload one straight-on, eye-level photo in the site measure tool below and place the existing landmarks. Read
+          the four widths from those points before you name a shape — the tool runs on this page, and the shape match
+          stays on it.
         </p>
-        <div id="site-tool-slot" data-tool-handoff="measure" className="mt-6 rounded-2xl border border-line bg-white p-6">
-          <p className="leading-7 text-ink">
-            The measure tool is the only upload step. Place the landmarks it already asks for, then read face length,
-            cheek width, forehead width, and jaw width from those points. This page does not open a second tool.
-          </p>
-          <Link
-            className="mt-5 inline-flex items-center justify-center bg-ink px-7 py-3.5 rounded-lg font-semibold text-paper hover:opacity-90 transition"
-            href="/"
-          >
-            Open the measure tool &rarr;
-          </Link>
+        <div id="site-tool-slot" data-tool-handoff="measure" className="mt-6">
+          <EmbedMeasure
+            mode="shape"
+            sections={{
+              "upload-landmarks": (
+                <p className="leading-7 text-ink">
+                  This slot is the site measure tool itself, on this page. Upload one photo, place its existing
+                  landmarks, and the four widths read out below the photo from those same points. No second tool and no
+                  upload anywhere else.
+                </p>
+              ),
+            }}
+          />
         </div>
         <ol className="mt-5 space-y-3 leading-7 list-decimal pl-5 text-ink">
           <li>

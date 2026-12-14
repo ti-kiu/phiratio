@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { AGE_NOTE, ARTWORK_CAPTION, DROP_FORMATS, DROP_LEAD_FINE, DROP_LEAD_TOUCH, FREE_LINE, PHOTO_TIP, PRIVACY_NOTE } from "@/lib/copy";
 import { PhotoReadError, readPhotoFile } from "@/lib/decode-image";
-import { barPositions, measureAll, referenceGrid, rollFrame, type LandmarkMap, type MeasurementRow } from "@/lib/geometry";
+import { barPositions, measureAll, referenceGrid, rollFrame, type LandmarkMap, type MeasurementRow, type Point } from "@/lib/geometry";
 import { AGE_STORAGE_KEY, readLicense, subscribeLicense, type StoredLicense } from "@/lib/license";
 import { LM, placementLandmarks } from "@/lib/landmarks";
 import {
@@ -50,6 +50,8 @@ const SYMMETRY_IDS = [
 
 const MIDFACE_ID = "mid-face-over-lower-face";
 
+const FACE_LENGTH_ROW_ID = "face-length-over-width";
+
 const FIFTH_IDS = [
   "inter-eye-distance-over-eye-width",
   "face-width-over-five-eye-width",
@@ -70,6 +72,10 @@ export const EMBED_SECTIONS = {
     { key: "mid-face", title: "Mid-face over lower-face" },
     { key: "overlay", title: "Thirds and fifths overlay" },
     { key: "export", title: "Export the record" },
+  ],
+  shape: [
+    { key: "upload-landmarks", title: "Upload and place the landmarks" },
+    { key: "four-widths", title: "Read the four widths from the placed points" },
   ],
 } as const;
 
@@ -233,17 +239,30 @@ export function buildEmbedResult(
   const midfaceRows = pickRows(measured, [MIDFACE_ID], windowId);
   const fifths = pickRows(measured, FIFTH_IDS, windowId);
   const shares = thirdShares(landmarks, windowId);
-  const labels =
+  const shapeRows = pickRows(measured, [FACE_LENGTH_ROW_ID], windowId);
+  const shapeAnchorsPlaced = Boolean(
+    landmarks[windowById(windowId).topLandmark] &&
+      landmarks[LM.menton] &&
+      landmarks[LM.zygionLeft] &&
+      landmarks[LM.zygionRight] &&
+      landmarks[LM.exocanthionLeft] &&
+      landmarks[LM.exocanthionRight],
+  );
+  const labels: EmbedCloseness[] =
     mode === "symmetry"
       ? symmetryRows.map((row) => gapLabel(row.status === "value" ? row.difference : null))
-      : shares
-        ? [
-            gapLabel(shares.upper - EQUAL_THIRD),
-            gapLabel(shares.middle - EQUAL_THIRD),
-            gapLabel(shares.lower - EQUAL_THIRD),
-            gapLabel(midfaceRows[0]?.status === "value" ? midfaceRows[0].difference : null),
-          ]
-        : [];
+      : mode === "shape"
+        ? shapeAnchorsPlaced
+          ? ["pass", "pass", "pass", "pass"]
+          : []
+        : shares
+          ? [
+              gapLabel(shares.upper - EQUAL_THIRD),
+              gapLabel(shares.middle - EQUAL_THIRD),
+              gapLabel(shares.lower - EQUAL_THIRD),
+              gapLabel(midfaceRows[0]?.status === "value" ? midfaceRows[0].difference : null),
+            ]
+          : [];
   const expected = mode === "symmetry" ? SYMMETRY_IDS.length : 4;
   const complete = labels.length === expected && labels.every((label) => label !== "pending");
   const closeness = complete ? worst(labels) : "pending";
@@ -255,7 +274,7 @@ export function buildEmbedResult(
     eyeLineLevel: frame.ready,
     rollDegrees: frame.ready ? (frame.roll * 180) / Math.PI : null,
     windowId,
-    rows: mode === "symmetry" ? symmetryRows : midfaceRows,
+    rows: mode === "symmetry" ? symmetryRows : mode === "shape" ? shapeRows : midfaceRows,
     thirds: shares,
     fifths,
   };
@@ -643,6 +662,11 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
               <p className="leading-7 text-ink">
                 Upload a photo for this face symmetry test, then confirm the landmarks on the photo.
               </p>
+            ) : mode === "shape" ? (
+              <p className="leading-7 text-ink">
+                Upload one straight-on, eye-level photo for this face shape guide, then place the landmarks the tool
+                already asks for. The four widths read off those same points.
+              </p>
             ) : (
               <p className="leading-7 text-ink">
                 Upload a photo for this facial thirds test and level the eye line before the thirds are measured.
@@ -775,11 +799,19 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
                       <input type="checkbox" className="mt-1" checked={mouthOpen} onChange={(event) => setMouthOpen(event.target.checked)} />
                       Mouth is slightly open, or the person is laughing
                     </label>
-                    <p className="mt-4">
-                      <a href="#embed-export" className="text-link underline underline-offset-4">
-                        Go to export
-                      </a>
-                    </p>
+                    {mode === "shape" ? (
+                      <p className="mt-4">
+                        <a href="#read-shape-here" className="text-link underline underline-offset-4">
+                          Go to the shape read below
+                        </a>
+                      </p>
+                    ) : (
+                      <p className="mt-4">
+                        <a href="#embed-export" className="text-link underline underline-offset-4">
+                          Go to export
+                        </a>
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -948,6 +980,77 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
             </div>
           </>
         );
+      case "four-widths": {
+        const widthFrame = rollFrame(landmarks);
+        const widthSource = widthFrame.ready ? widthFrame.corrected : landmarks;
+        const top = widthSource[windowById(windowId).topLandmark] ?? null;
+        const chin = widthSource[LM.menton] ?? null;
+        const cheekLeft = widthSource[LM.zygionLeft] ?? null;
+        const cheekRight = widthSource[LM.zygionRight] ?? null;
+        const outerLeft = widthSource[LM.exocanthionLeft] ?? null;
+        const outerRight = widthSource[LM.exocanthionRight] ?? null;
+        const mouthLeft = widthSource[LM.cheilionLeft] ?? null;
+        const mouthRight = widthSource[LM.cheilionRight] ?? null;
+        const spanBetween = (a: Point | null, b: Point | null) => (a && b ? Math.hypot(b.x - a.x, b.y - a.y) : null);
+        const verticalBetween = (a: Point | null, b: Point | null) => (a && b ? Math.abs(b.y - a.y) : null);
+        const reads: { label: string; detail: string; value: number | null }[] = [
+          {
+            label: "Face length",
+            detail: `Midline, from the placed ${
+              windowById(windowId).topLandmark === LM.hairline ? "hairline" : "visible forehead top"
+            } to the chin.`,
+            value: verticalBetween(top, chin),
+          },
+          {
+            label: "Cheek width",
+            detail: "Photo-left cheek point to photo-right cheek point — the widest mid-face span.",
+            value: spanBetween(cheekLeft, cheekRight),
+          },
+          {
+            label: "Forehead width",
+            detail: "Outer eye corner to outer eye corner — the upper-face span this landmark set places.",
+            value: spanBetween(outerLeft, outerRight),
+          },
+          {
+            label: "Jaw width",
+            detail:
+              "Corner to corner across the jaw. The set places no jaw-corner point, so read the corners beside the placed mouth corners and chin; the number shown is the mouth-corner span on the same set.",
+            value: spanBetween(mouthLeft, mouthRight),
+          },
+        ];
+        return (
+          <>
+            <p className="leading-7 text-ink">
+              Four readings, straight off the landmarks already placed. Compare them with each other — which span is
+              largest, and is the back corner of the jaw an angle or a curve — then match the shape in the sections
+              below. Nothing here turns the photo into a score.
+            </p>
+            {extra}
+            <ul className="mt-4" data-four-widths="true">
+              {reads.map((read) => (
+                <li key={read.label} className="border-b border-line py-4" data-width={read.label}>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-sans text-[15px] font-semibold text-ink">{read.label}</h3>
+                    <span className="font-semibold tabular-nums text-ink">
+                      {read.value === null ? "Place the two points" : `${Math.round(read.value)} px`}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm leading-6 text-muted">{read.detail}</p>
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-8 text-xl text-ink">The ratio row that already carries length and cheek width</h3>
+            <div className="mt-2">
+              {payload.rows.map((row) => (
+                <RowReadout key={row.id} row={row} />
+              ))}
+            </div>
+            <p className="mt-4 text-sm leading-6 text-muted">
+              The spans stay in this browser and are only for the shape read on this page.
+            </p>
+          </>
+        );
+      }
       case "export":
         return (
           <>
