@@ -11,6 +11,11 @@ export const HOME_META_DESCRIPTION =
 export const HOME_LEAD =
   "Upload a photo, place the landmarks, and compare facial proportions to a golden ratio grid. Your photo never leaves the browser.";
 
+// Bare-keyword definition sentence ("golden ratio face", no calculator suffix)
+// placed directly under the hero lead so the main term is defined on the first screen.
+export const HOME_DEFINITION =
+  "A golden ratio face is one where the key distances between facial landmarks — face length to width, eye spacing, nose and chin proportions — sit near a ratio of 1:1.618. PhiRatio marks those points on your photo and reads every ratio for you.";
+
 export const FREE_LINE = "Free to use · No signup · Works offline";
 
 export const DROP_LEAD_FINE = "Drop a photo here, choose a file, or try the sample.";

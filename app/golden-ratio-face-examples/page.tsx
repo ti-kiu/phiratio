@@ -232,7 +232,7 @@ export default function GoldenRatioFaceExamplesPage() {
           </p>
         </Link>
         <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/templates/">
-          <h2 className="text-lg text-ink">Grid templates</h2>
+          <h2 className="text-lg text-ink">Golden ratio face templates</h2>
           <p className="mt-2 text-sm leading-6 text-muted">Download the front, side, and thirds-and-fifths grids as PNG and SVG.</p>
         </Link>
         <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/">

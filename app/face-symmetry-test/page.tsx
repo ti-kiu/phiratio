@@ -188,7 +188,7 @@ export default function FaceSymmetryTestPage() {
           <p className="mt-2 text-sm leading-6 text-muted">Upper, middle, and lower thirds — the vertical bands that sit beside the mirror checks.</p>
         </Link>
         <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/templates/">
-          <h2 className="text-lg text-ink">Free face templates</h2>
+          <h2 className="text-lg text-ink">Golden ratio face templates</h2>
           <p className="mt-2 text-sm leading-6 text-muted">Transparent PNG and SVG grids to overlay in any editor.</p>
         </Link>
         <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/">

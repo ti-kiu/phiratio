@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://phiratio.app/templates/</loc>
+    <image:image>
+      <image:loc>https://phiratio.app/templates/template-front-transparent.png</image:loc>
+      <image:title>Front grid — golden ratio face template, transparent PNG</image:title>
+      <image:caption>Transparent front-facing golden ratio face template as a plain line grid PNG, 900 by 1200 pixels.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://phiratio.app/templates/template-front.svg</image:loc>
+      <image:title>Front grid — golden ratio face template SVG</image:title>
+      <image:caption>Front-facing golden ratio face template as SVG, gold grid lines with a face-outline construction.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://phiratio.app/templates/template-side-transparent.png</image:loc>
+      <image:title>Side grid — golden ratio face template, transparent PNG</image:title>
+      <image:caption>Transparent side-profile golden ratio face template as a plain line grid PNG, 900 by 1200 pixels.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://phiratio.app/templates/template-side.svg</image:loc>
+      <image:title>Side grid — golden ratio face template SVG</image:title>
+      <image:caption>Side-profile golden ratio face template as SVG, gold grid lines with a profile outline.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://phiratio.app/templates/template-thirds-transparent.png</image:loc>
+      <image:title>Thirds and fifths grid — golden ratio face template, transparent PNG</image:title>
+      <image:caption>Face proportions template showing the rule of thirds and fifths as a transparent PNG line grid.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://phiratio.app/templates/template-thirds.svg</image:loc>
+      <image:title>Thirds and fifths grid — golden ratio face template SVG</image:title>
+      <image:caption>Thirds and fifths construction grid as SVG with gold lines and a face outline.</image:caption>
+    </image:image>
+  </url>
+</urlset>

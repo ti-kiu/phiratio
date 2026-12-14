@@ -44,7 +44,7 @@ const guides = [
   },
   {
     href: "/templates/",
-    h3: "Free grid templates",
+    h3: "Golden ratio face templates",
     body: "Transparent PNG and SVG overlays for Canva, Figma, and Photoshop.",
   },
 ];

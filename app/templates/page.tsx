@@ -129,6 +129,30 @@ const jsonLd = {
       url: `${siteUrl}/templates/`,
       publisher: { "@type": "Organization", name: "PhiRatio", url: siteUrl },
     },
+    // ImageObject per downloadable file (3 PNG + 3 SVG) so the library is eligible
+    // for Google Image Search; the searcher wants the image itself, not the page.
+    ...templates.flatMap((template) => [
+      {
+        "@type": "ImageObject",
+        contentUrl: `${siteUrl}/templates/${template.png}`,
+        inLanguage: "en",
+        width: 900,
+        height: 1200,
+        encodingFormat: "image/png",
+        caption: `${template.title} — golden ratio face template, transparent plain line grid PNG`,
+        creditText: "PhiRatio",
+      },
+      {
+        "@type": "ImageObject",
+        contentUrl: `${siteUrl}/templates/${template.svg}`,
+        inLanguage: "en",
+        width: 900,
+        height: 1200,
+        encodingFormat: "image/svg+xml",
+        caption: `${template.title} — golden ratio face template SVG, gold grid with face-outline construction`,
+        creditText: "PhiRatio",
+      },
+    ]),
     {
       "@type": "FAQPage",
       mainEntity: faqs.map((f) => ({
@@ -169,6 +193,10 @@ export default function TemplatesPage() {
             <a className="mt-2 text-link underline underline-offset-4" href={`/templates/${template.svg}`} download={template.svg}>
               Download {template.svg}
             </a>
+            <p className="mt-2 text-xs leading-5 text-muted">
+              Note: the PNG is a plain light-gray line grid; the SVG adds gold lines and a face outline — the two files
+              look different.
+            </p>
           </article>
         ))}
       </div>
