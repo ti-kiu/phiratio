@@ -43,6 +43,11 @@ const guides = [
     body: "Four measurements decide it: the tests that separate square, oval, diamond, round, and heart faces.",
   },
   {
+    href: "/face-measurements/",
+    h3: "Face measurements guide",
+    body: "Measure your own face length, width, and proportions from one straight-on photo instead of eyeballing it, then bring the numbers back to the calculator.",
+  },
+  {
     href: "/templates/",
     h3: "Golden ratio face templates",
     body: "Transparent PNG and SVG overlays for Canva, Figma, and Photoshop.",
