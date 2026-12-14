@@ -7,6 +7,7 @@ const paths = [
   "/facial-thirds-test/",
   "/face-shape-guide/",
   "/golden-ratio-face-examples/",
+  "/face-measurements/",
   "/templates/",
   "/pricing/",
   "/privacy/",
