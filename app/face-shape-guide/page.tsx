@@ -185,7 +185,11 @@ export default function FaceShapeGuidePage() {
         <p className="mt-3 leading-7 text-muted">
           Upload one straight-on, eye-level photo in the site measure tool below and place the existing landmarks. Read
           the four widths from those points before you name a shape — the tool runs on this page, and the shape match
-          stays on it.
+          stays on it. If you would rather take the numbers yourself first,{" "}
+          <Link href="/face-measurements/" className="text-link underline underline-offset-4">
+            measure your own face length and width step by step
+          </Link>{" "}
+          before you upload.
         </p>
         <div id="site-tool-slot" data-tool-handoff="measure" className="mt-6">
           <EmbedMeasure
