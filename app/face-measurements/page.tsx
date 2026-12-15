@@ -247,7 +247,9 @@ export default function FaceMeasurementsPage() {
         </ul>
         <p className="mt-4 leading-7 text-muted">
           These measurements describe geometry in one photo. They are a drawing and styling reference on this site,
-          not a medical or beauty verdict.
+          not a medical or beauty verdict. If you want to see the same proportions as a drawing grid, a{" "}
+          <Link className="text-link underline underline-offset-4" href="/templates/">golden ratio face template</Link>{" "}
+          puts the lines directly over a photo in any editor.
         </p>
       </section>
 
