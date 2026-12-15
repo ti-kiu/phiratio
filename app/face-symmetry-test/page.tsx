@@ -50,6 +50,29 @@ const faqs = [
   },
 ];
 
+const symmetryFaqs = [
+  {
+    q: "Do I need a professional photo for the test?",
+    a: "No. Any recent phone photo taken straight on works. Stand square to the camera at eye level, keep the head level, and use even light from the front. Avoid wide-angle selfies at arm's length — they bend proportions at the edges of the frame. A neutral expression is best, because a one-sided smile moves the mouth corners and can read as asymmetry that is not structural.",
+  },
+  {
+    q: "What does the ratio number on each check mean?",
+    a: "Each check divides the photo-left measurement by the photo-right one. A result of 1.0 means the two sides match exactly on that landmark. A result of 1.08 means the left side measures eight percent larger than the right. The closer the number sits to 1.0, the closer the two halves are on that check — but every real face sits slightly off 1.0, and that is expected rather than a flaw.",
+  },
+  {
+    q: "Can I save or share my results?",
+    a: "Yes. After the three mirror checks finish, you can export a record of the measurements from this page. The exported file is generated in your browser from the landmarks you placed, so the photo itself is never uploaded to a server. Exporting a record after each new photo makes it easy to compare across dates, hairstyles, or lighting setups.",
+  },
+  {
+    q: "Is a face symmetry test a beauty score?",
+    a: "No. The test reports geometry: how far the two halves differ on three landmark pairs in one photo. It does not produce an attractiveness rating, a rank, or a verdict on appearance, and the reference values are design references, not a standard that anyone should try to meet. Treat the numbers as information about the photo, not as a judgment of the face.",
+  },
+  {
+    q: "Why do two photos of the same face give different ratios?",
+    a: "Because the measurement includes the camera. Head yaw, tilt, lens distance, and expression all shift landmark positions. A five-degree turn is enough to move a ratio visibly off 1.0. For the most stable comparison, take two photos days apart with the same framing and a neutral expression, and expect small variation even then.",
+  },
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -63,7 +86,7 @@ const jsonLd = {
     },
     {
       "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({
+      mainEntity: [...faqs, ...symmetryFaqs].map((f) => ({
         "@type": "Question",
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -90,6 +113,12 @@ export default function FaceSymmetryTestPage() {
         <p className="mt-3 text-sm text-muted">
           Upload a still photo on this page, place the landmarks, and the ratios are computed in your browser. The photo
           never leaves your device, and there is no signup.
+        </p>
+        <p className="mt-3 leading-7 text-muted">
+          The photo symmetry measurement tool sits directly below. Scroll to it, upload one straight-on photo, and it
+          runs three left-right mirror comparisons — eye width, brow height, and mouth-corner height — and returns a
+          ratio for each. Everything happens in your browser: the photo never leaves your device, and once the checks
+          finish you can export a record of the numbers to keep or compare later.
         </p>
       </section>
 
@@ -168,6 +197,100 @@ export default function FaceSymmetryTestPage() {
           None of these is a beauty verdict. The tool measures geometry in one photo; it is a design reference, not a
           medical or beauty assessment.
         </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">Is my face symmetrical? How to check in one photo</h2>
+        <p className="mt-3 leading-7 text-muted">
+          The fastest way to answer the question is one straight-on photo measured against its own midline. You do not
+          need special equipment: a recent phone photo where you face the camera squarely at eye level is enough. Stand
+          square to the lens, keep the head level, and use even light from the front so a shadow does not read as a
+          smaller eye or a higher brow. A neutral expression helps too, because a one-sided smile moves the mouth
+          corners and creates a difference that is not structural.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          The photo symmetry measurement tool on this page does the measuring for you. Upload one still photo, place the
+          landmarks it asks for, and it runs three left-right mirror comparisons — eye width, brow height, and
+          mouth-corner height — and gives you a ratio for each. Everything runs in your browser: the photo never leaves
+          your device, nothing is uploaded to a server, and once the three checks finish you can export a record of the
+          numbers to keep or to compare against a later photo. A ratio of 1.0 on a check means the two sides match
+          exactly there; anything close to 1.0 is a matched pair. If one number lands noticeably off, retake the photo
+          once before concluding anything — framing, not the face, is the usual culprit.
+        </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">How much left-right difference is normal</h2>
+        <p className="mt-3 leading-7 text-muted">
+          Every face has some difference between the two halves, and the amount that shows up in a photo is larger than
+          most people expect. On the three checks this page measures, differences of a few percent between photo-left
+          and photo-right are ordinary. A ratio of 1.03 on eye width, or 1.05 on brow height, sits well inside the range
+          you will see across ordinary faces. Perfect 1.0 readings are vanishingly rare, and a face that produced them
+          on every landmark would look uncanny rather than ideal.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          What matters more than any single number is the pattern. If all three checks land close to 1.0, the two halves
+          of the face match closely on that photo. If one check is far off while the other two sit near 1.0, look first
+          at the photo itself: a slightly turned head moves one check while leaving the others roughly stable. And if
+          the same check is off across several photos taken on different days with the same framing, the difference is
+          more likely real. Run the tool on two or three photos before drawing any conclusion — one photo is a sample,
+          not a verdict. The numbers here are geometry, not a beauty judgment, and nothing in the normal range needs
+          fixing.
+        </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">Why one side differs: sleep side, chewing side, camera</h2>
+        <p className="mt-3 leading-7 text-muted">
+          When the same check comes back off 1.0 across several photos, three everyday causes explain most cases. The
+          first is the camera. A head turned a few degrees makes the far side look narrower and the near side wider, and
+          a lens held at arm&rsquo;s length bends proportions at the edges of the frame. This is why the tool asks for a
+          straight-on, eye-level photo: it removes the largest source of fake asymmetry before any number is read.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          The second is the chewing side. Habitually chewing on one side exercises that masseter more, and over years
+          the jawline on the favored side can read slightly fuller. The third is the sleep side. Long-term pressure on
+          one cheek is a commonly cited soft-tissue factor, and many people notice the side they sleep on looks a little
+          different in the morning. Both effects are small, gradual, and usual — most people favor one side for
+          chewing, sleeping, or both. Expression habits belong in the same list: raising one brow or smiling more on one
+          side trains the same kind of one-sided difference.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          Measure with the tool, note which of the three checks moves, then compare across photos taken on different
+          days. Camera effects vary photo to photo; chewing and sleep patterns stay stable.
+        </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">Can facial asymmetry be improved? What actually helps</h2>
+        <p className="mt-3 leading-7 text-muted">
+          Start by separating photo asymmetry from facial asymmetry, because most of what people notice in a photo is
+          the first kind. When a measurement looks off, retake the photo squarely at eye level with a neutral
+          expression and even light before treating the number as real. In a large share of cases the second photo
+          lands close to 1.0 and the &ldquo;problem&rdquo; disappears — the face never changed, only the framing did.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          If a small difference holds steady across well-taken photos, the honest answer is that most everyday causes
+          are either habits or plain variation. What actually helps in daily terms: balance chewing between the two
+          sides, notice a strong one-sided expression habit, and if you always sleep on the same side, switching
+          occasionally costs nothing. These are mild influences, not a program, and a normal-range difference needs no
+          intervention at all. What the measurements are genuinely useful for is tracking: export the record after each
+          photo, keep the framing consistent, and you will see whether anything changes over months instead of
+          guessing from memory. Nothing on this page is a medical assessment; for concerns about a real, recent, or
+          progressing change in the face, the right next step is a clinician, not a photo tool.
+        </p>
+      </section>
+
+      <section className="mt-16">
+        <h2 className="text-3xl text-ink">Symmetrical face FAQ</h2>
+        <dl className="mt-6 divide-y divide-line border-y border-line max-w-3xl">
+          {symmetryFaqs.map((f) => (
+            <div key={f.q} className="py-4">
+              <dt className="text-lg font-semibold text-ink">{f.q}</dt>
+              <dd className="mt-2 leading-7 text-muted">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="mt-16">
