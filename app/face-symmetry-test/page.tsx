@@ -276,6 +276,14 @@ export default function FaceSymmetryTestPage() {
           <p className="mt-2 text-sm leading-6 text-muted">11 ratio and symmetry checks computed in your browser.</p>
         </Link>
       </section>
+
+      <p className="mt-8 text-sm text-muted">
+        To take the underlying numbers by hand, the{" "}
+        <Link className="text-link underline underline-offset-4" href="/face-measurements/">
+          face measurements
+        </Link>{" "}
+        guide covers face length, width, and the length-to-width ratio step by step.
+      </p>
     </main>
   );
 }
