@@ -13,7 +13,7 @@ import { AGE_STORAGE_KEY, readLicense, subscribeLicense } from "@/lib/license";
 import { placementLandmarks } from "@/lib/landmarks";
 import { DEFAULT_WINDOW_ID, type WindowId } from "@/lib/measurements";
 import { price, UNLOCK_NAME } from "@/lib/pricing";
-import { track } from "@/lib/analytics";
+import { track, trackEvent, type SiteEventProps } from "@/lib/analytics";
 import { ResultsPanel } from "./ResultsPanel";
 
 type PhotoState = {
@@ -54,18 +54,6 @@ const trust = [
   { icon: KeyRound, label: `One-time unlock, ${price.label}` },
 ];
 
-function reportCalculatorStep(name: "task_start" | "task_complete" | "export", reason?: string) {
-  if (typeof window === "undefined") return;
-  track(reason ? { name, reason } : { name });
-  try {
-    const clarity = (window as Window & { clarity?: (action: string, step: string, value?: string) => void }).clarity;
-    clarity?.("event", name);
-    clarity?.("set", "funnel_step", name);
-  } catch {
-    // A blocked tag must not drop the recorded step.
-  }
-}
-
 export type MeasureAppProps = {
   /** When true, render the measure flow without the home page marketing chrome. */
   embedded?: boolean;
@@ -96,6 +84,39 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const taskCompleted = useRef(false);
+  const pageViewReported = useRef(false);
+
+  // page_view is reported when this routed page becomes active in the
+  // browser — once per activation, after mount, never at module load.
+  useEffect(() => {
+    if (pageViewReported.current) return;
+    pageViewReported.current = true;
+    const props: SiteEventProps = {};
+    try {
+      const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      const reloaded = navigation?.type === "reload";
+      let openedVisit = document.referrer === "";
+      let referrerHost = "";
+      if (document.referrer !== "") {
+        try {
+          const hostname = new URL(document.referrer).hostname;
+          if (hostname !== window.location.hostname) {
+            openedVisit = true;
+            referrerHost = hostname;
+          }
+        } catch {
+          // An unparsable referrer names no source.
+        }
+      }
+      if (openedVisit && !reloaded) props.entrance = true;
+      if (referrerHost) props.referrer = referrerHost;
+      const utmSource = new URLSearchParams(window.location.search).get("utm_source");
+      if (utmSource) props.utm_source = utmSource;
+    } catch {
+      // Measurement must never break the page.
+    }
+    trackEvent("page_view", undefined, props);
+  }, []);
 
   useEffect(() => {
     const element = stageRef.current;
@@ -178,7 +199,7 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
     );
     if (!hasMeasurement && !placementFinished && photo.kind !== "sample") return;
     taskCompleted.current = true;
-    reportCalculatorStep("task_complete");
+    track({ name: "task_complete" });
   }, [photo, landmarks, windowId, mouthOpen, skipped]);
 
   function commitPhoto(next: PhotoState | null) {
@@ -189,7 +210,7 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
     setZoom("fit");
     setError(null);
     taskCompleted.current = false;
-    if (next) reportCalculatorStep("task_start");
+    if (next) track({ name: "task_start" });
   }
 
   function ensureAge(action: () => void) {
@@ -272,7 +293,7 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
     });
     downloadBlob(blob, kind === "preview" ? "phiratio-preview.png" : "phiratio-hd.png");
     track({ name: kind === "preview" ? "export_preview" : "export_hd" });
-    reportCalculatorStep("export");
+    track({ name: "export" });
   }
 
   async function exportPdf() {
@@ -281,7 +302,7 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
     const blob = await buildReportPdf({ windowId, rows, mouthOpen });
     downloadBlob(blob, "phiratio-report.pdf");
     track({ name: "export_pdf" });
-    reportCalculatorStep("export");
+    track({ name: "export" });
   }
 
   async function captureCamera() {
