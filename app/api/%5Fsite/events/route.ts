@@ -9,12 +9,32 @@ const REFUSED_NAMES = new Set([
 
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
 
+// Prop keys that would carry a visitor identifier, a checkout reference or an
+// address. The visit id belongs in the sid column, never in props.
+const STRIPPED_PROPS = new Set([
+  "sid",
+  "attempt_id",
+  "attemptid",
+  "ref",
+  "sfr",
+  "email",
+  "url",
+  "uri",
+  "href",
+  "user_id",
+  "userid",
+  "visitor_id",
+  "visitorid",
+  "ip",
+]);
+
 type EventPayload = {
   name?: unknown;
   path?: unknown;
   props?: unknown;
   sid?: unknown;
   reason?: unknown;
+  occurred_at?: unknown;
 };
 
 type StoredEvent = {
@@ -37,7 +57,8 @@ type D1Database = {
 
 /**
  * Records site events, including tool steps task_start (calculator started),
- * task_complete (result ready) and export. Optional reason is stored on the row.
+ * task_complete (result ready) and export. Probe traffic is persisted with
+ * props.probe=1, never rejected. Optional reason is stored on the row.
  */
 export const recordedSiteEvents: StoredEvent[] = [];
 
@@ -59,6 +80,24 @@ function readReason(value: unknown): string | undefined {
   return reason;
 }
 
+/**
+ * True when a string prop is a short plain code. Rejects anything that reads
+ * like a raw URL, a query string or fragment, an email address, or a bare
+ * visit/attempt reference, so props never store an address or identifier.
+ */
+function safePropValue(value: string): boolean {
+  if (!value || value.length > 200) return false;
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code < 32 || code === 127) return false;
+  }
+  if (value.includes("://") || value.includes("//")) return false;
+  if (/[?&#=]/.test(value)) return false;
+  if (value.includes("@")) return false;
+  if (/^[0-9a-f]{16}$/.test(value)) return false;
+  return true;
+}
+
 function writtenProps(payload: EventPayload): Record<string, string | number | boolean> {
   const props: Record<string, string | number | boolean> = {};
   const raw = payload.props;
@@ -67,9 +106,9 @@ function writtenProps(payload: EventPayload): Record<string, string | number | b
     const entries = raw as Record<string, unknown>;
     reasonFromProps = entries.reason;
     for (const [key, value] of Object.entries(entries)) {
-      if (key === "reason" || !/^[a-z][a-z0-9_]{0,39}$/.test(key)) continue;
+      if (key === "reason" || STRIPPED_PROPS.has(key) || !/^[a-z][a-z0-9_]{0,39}$/.test(key)) continue;
       if (typeof value === "string") {
-        if (!value || value.length > 200) continue;
+        if (!safePropValue(value)) continue;
         props[key] = value;
       } else if (typeof value === "number" && Number.isFinite(value)) {
         props[key] = value;
@@ -79,8 +118,31 @@ function writtenProps(payload: EventPayload): Record<string, string | number | b
     }
   }
   const reason = readReason(reasonFromProps) ?? readReason(payload.reason);
-  if (reason) props.reason = reason;
+  if (reason && safePropValue(reason)) props.reason = reason;
   return props;
+}
+
+function payloadProbe(payload: EventPayload): boolean {
+  if (!payload.props || typeof payload.props !== "object" || Array.isArray(payload.props)) {
+    return false;
+  }
+  const probe = (payload.props as Record<string, unknown>).probe;
+  return probe === true || probe === 1 || probe === "1";
+}
+
+/**
+ * Probe and automation traffic (x-shipsite-probe, x-shipsite-qa-visit) is
+ * persisted like any event and flagged props.probe=1, never rejected.
+ */
+function probeRequest(request: Request): boolean {
+  return Boolean(
+    request.headers.get("x-shipsite-probe") || request.headers.get("x-shipsite-qa-visit"),
+  );
+}
+
+function cleanPath(value: unknown): string {
+  if (typeof value !== "string") return "";
+  return value.split(/[?#]/, 1)[0].slice(0, 300);
 }
 
 function dbFrom(value: unknown): D1Database | null {
@@ -160,6 +222,11 @@ async function persist(request: Request, row: StoredEvent): Promise<void> {
   await writeRow(db, row);
 }
 
+/**
+ * POST /api/_site/events — served from the %5Fsite folder so the App Router
+ * does not treat it as a private path. Accepts {name, path, props, sid,
+ * occurred_at}; the Worker stamps its own occurred_at.
+ */
 export async function POST(request: Request) {
   let payload: EventPayload;
   try {
@@ -182,10 +249,12 @@ export async function POST(request: Request) {
   }
 
   const props = writtenProps(payload);
+  if (probeRequest(request) || payloadProbe(payload)) props.probe = 1;
+
   const row: StoredEvent = {
     id: eventId(),
     name,
-    path: typeof payload.path === "string" ? payload.path.slice(0, 300) : "",
+    path: cleanPath(payload.path),
     props: JSON.stringify(props),
     occurred_at: new Date().toISOString(),
     sid: typeof payload.sid === "string" ? payload.sid.slice(0, 64) : "",
