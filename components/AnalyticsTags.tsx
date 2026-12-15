@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { trackPageView } from "@/lib/analytics";
 import { siteConfig } from "@/lib/site-settings";
 
 type ClarityFn = ((...args: unknown[]) => void) & {
@@ -17,6 +18,11 @@ declare global {
 
 export function AnalyticsTags() {
   useEffect(() => {
+    // The page view is reported through the site's own event helper on every
+    // build, preview and production alike; the vendor tags below load on
+    // production builds only.
+    trackPageView();
+
     // Analytics load on the production build only, never on a preview.
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
 
