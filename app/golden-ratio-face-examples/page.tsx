@@ -208,7 +208,10 @@ export default function GoldenRatioFaceExamplesPage() {
           dressing the geometry up as a verdict. If you want the broader read of what these proportions imply about
           overall outline, the{" "}
           <Link className="text-link underline underline-offset-4" href="/face-shape-guide/">face shape guide</Link>{" "}
-          maps the same measurements to the seven standard shapes.
+          maps the same measurements to the seven standard shapes. For overlaying these grids on your own photos or
+          sketches, a{" "}
+          <Link className="text-link underline underline-offset-4" href="/templates/">golden ratio face template</Link>{" "}
+          in transparent PNG or SVG is free to download.
         </p>
       </section>
 

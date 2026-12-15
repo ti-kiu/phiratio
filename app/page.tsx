@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { HomeExplain } from "@/components/home/HomeExplain";
 import { HomeGuides } from "@/components/home/HomeGuides";
@@ -48,6 +49,15 @@ export default function HomePage() {
       <MeasureApp />
       <HomeGuides />
       <HomeExplain />
+      <section className="mx-auto max-w-[1120px] px-4 pb-14 min-[900px]:px-12">
+        <p className="max-w-3xl leading-7 text-muted">
+          Prefer to overlay the proportions yourself in Canva, Figma, or Photoshop? Download a free{" "}
+          <Link href="/templates/" className="text-link underline underline-offset-4">
+            golden ratio face template
+          </Link>{" "}
+          as a transparent PNG or SVG and place the same grid on any photo or drawing.
+        </p>
+      </section>
       <FaqList />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </main>
