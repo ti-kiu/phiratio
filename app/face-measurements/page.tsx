@@ -244,6 +244,13 @@ export default function FaceMeasurementsPage() {
             compares the left and right halves — worth checking before you trust any width reading, since a turned
             head fakes unevenness.
           </li>
+          <li>
+            A{" "}
+            <Link className="text-link underline underline-offset-4" href="/templates/">
+              golden ratio face template
+            </Link>{" "}
+            lets you overlay the same proportions on your photo in any editor, without measuring first.
+          </li>
         </ul>
         <p className="mt-4 leading-7 text-muted">
           These measurements describe geometry in one photo. They are a drawing and styling reference on this site,
