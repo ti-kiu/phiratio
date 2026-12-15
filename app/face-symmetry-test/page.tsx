@@ -250,6 +250,129 @@ export default function FaceSymmetryTestPage() {
         </p>
       </section>
 
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">Is my face symmetrical? How to check in one photo</h2>
+        <p className="mt-3 leading-7 text-muted">
+          The quickest way to check whether your face is symmetrical is one straight-on photo and a ruler across it —
+          or, faster, the photo symmetry test embedded on this page. Start with the photo itself. Face the camera
+          squarely, keep the lens at eye level, and stand far enough back that a wide-angle selfie lens is not doing
+          the shaping. A photo taken straight on is the only fair input; a three-quarter turn will manufacture a
+          lopsided face out of a balanced one.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          Then run the actual check. The tool on this page asks you to place paired landmarks — the corners of each
+          eye, the peaks of each brow, and the corners of the mouth — and runs three left-versus-right mirror
+          comparisons across the midline: eye width, brow height, and mouth-corner height. Each pair comes back as a
+          side-to-side ratio, where 1.0 is an exact match. Everything is computed in your browser and the photo never
+          leaves your device, so there is nothing to sign up for and nothing uploaded anywhere.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          Read the three ratios together rather than one at a time. A single number near 0.97 with the other two at
+          1.0 is an ordinary face; three numbers all far from 1.0 usually point back at the photo — head turn, tilt,
+          or lens distance — rather than the face. When the reading is done, export the record so you have the
+          numbers and the marked-up preview saved, and retake the photo later under the same conditions if you want a
+          fair before-and-after comparison.
+        </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">How much left-right difference is normal</h2>
+        <p className="mt-3 leading-7 text-muted">
+          More difference than most people expect. Studies that measure faces directly rather than judging photos
+          find small left-right differences in essentially every face, including faces that other people describe as
+          perfectly symmetrical. On the side-to-side ratios this test produces, that means most people land in a band
+          around 0.95 to 1.05 rather than on 1.0 exactly, and a few points off in either direction is the norm, not
+          the exception.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          A practical way to think about it: a deviation of roughly 3–5% from an exact match sits comfortably inside
+          the ordinary range, and even a visibly detectable difference — one mouth corner resting a little higher, one
+          eye a touch narrower — is common and rarely anything more than a quirk. What tends to be noticed by other
+          people is not the raw difference but a consistent, strong tilt: a permanent one-sided smile, a habitual head
+          cant, or an eyebrow held high in expression. Those read as character more than asymmetry.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          It also matters how you measured. The tool on this page levels the eye line first, because a slightly tilted
+          photo invents vertical differences that the face does not have. Even so, two photos of the same face taken
+          on different days can move a ratio by a few points through lighting, expression, and lens. So before
+          deciding that a number means anything, take a straight-on photo at eye level, run the three mirror checks,
+          export the record, and compare against a second photo taken the same way rather than against a single
+          reading.
+        </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">Why one side differs: sleep side, chewing side, camera</h2>
+        <p className="mt-3 leading-7 text-muted">
+          Three everyday habits explain most of the measurable left-right difference in a face. The first is the side
+          you sleep on. Years of pressing one cheek into a pillow biases the soft tissue on that side — a commonly
+          cited factor in gradual asymmetry, and one of the few you can act on by varying sleep position or sleeping
+          on your back.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          The second is the side you chew on. Favoring one side when chewing develops the masseter muscle there, so
+          the jawline on the working side can read fuller over time. Chewing evenly on both sides is the usual
+          suggestion, and dentists also point out that a worn or missing tooth on one side can push chewing onto the
+          other without you noticing. The third is the camera, which is responsible for most of the asymmetry people
+          actually see in photos: a head turned even slightly toward one side shortens the far side and widens the
+          near one, a tilted frame moves every height comparison, and a wide-angle selfie lens at arm&rsquo;s length
+          exaggerates whatever is closest to it — usually one cheek and one ear.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          That is why the test on this page insists on a straight-on photo and levels the eye line before measuring:
+          it strips out the camera&rsquo;s contribution so the three mirror ratios reflect the face, not the angle.
+          If a ratio looks off, retake the photo square to the lens at eye level and run the checks again. The tool
+          runs entirely in your browser and never uploads the photo, so retaking and re-measuring costs nothing, and
+          the exported record keeps each attempt comparable.
+        </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">Can facial asymmetry be improved? What actually helps</h2>
+        <p className="mt-3 leading-7 text-muted">
+          Partly — mostly in the soft tissue and in presentation, very little in the underlying bone. If a habit is
+          the driver, changing the habit is the honest first step: catch the one-sided smile, distribute chewing
+          across both sides, and vary your sleep position or sleep on your back. These changes are slow and modest —
+          think months, not weeks — but they are free, safe, and they target the actual cause rather than its photo
+          shadow.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          Presentation changes more than measurement does. A haircut with volume on the flatter side, a balanced brow
+          shape, even lighting from the front, and squaring up to the camera all shift how symmetric a face appears —
+          often far more than the ratios themselves move. Facial exercises are heavily marketed, but the evidence
+          that they reshape bone or permanently even out muscle is weak; treating them as harmless rather than
+          effective is the fair description. Posture work helps the appearance of symmetry mainly by fixing a
+          habitual head tilt that photos were faithfully recording.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          Medical and cosmetic routes exist, from non-surgical fillers to orthodontic or surgical correction of
+          structural differences, and they are worth a professional conversation when a difference is significant or
+          functional — chewing, breathing, jaw comfort — not when the goal is nudging a 0.97 ratio to 1.0. For most
+          people the right sequence is: measure once from a good photo with the tool on this page, export the record,
+          and only act if a specific, consistent difference shows up across several photos rather than one.
+        </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">Symmetrical face FAQ</h2>
+        <p className="mt-3 leading-7 text-muted">
+          Short answers to the questions that come up most around symmetrical faces and this test. The tool itself
+          sits higher on this page: upload one straight-on photo, place the paired landmarks, and the three mirror
+          checks — eye width, brow height, and mouth-corner height — come back as side-to-side ratios. Everything
+          runs in your browser, the photo never leaves your device, and the record can be exported once the reading
+          is done.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          A few things worth restating. No ratio on this page is a beauty score; 1.0 is a geometric match, not a
+          verdict, and faces well off 1.0 are ordinary and routinely described as attractive. Left and right in the
+          results mean photo-left and photo-right, not anatomical sides — a mirrored selfie flips the labels. And one
+          reading is a sample, not a diagnosis: camera angle, expression, and lens distance all move the numbers, so
+          take a straight-on photo at eye level, run the three checks, export the record, and compare later readings
+          against photos taken the same way. If a difference is large, consistent across photos, and affects how the
+          jaw or bite works, that is a question for a clinician rather than for a ratio.
+        </p>
+      </section>
+
       <section className="mt-16">
         <h2 className="text-3xl text-ink">Questions</h2>
         <dl className="mt-6 divide-y divide-line border-y border-line max-w-3xl">
