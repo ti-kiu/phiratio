@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { analyticsTags } from "@/lib/site-settings";
+import { siteConfig } from "@/lib/site-settings";
 
 type ClarityFn = ((...args: unknown[]) => void) & {
   q?: IArguments[];
@@ -17,26 +17,10 @@ declare global {
 
 export function AnalyticsTags() {
   useEffect(() => {
-    const clarityId = analyticsTags.clarity;
-    if (clarityId) {
-      const src = `https://www.clarity.ms/tag/${clarityId}`;
-      if (!document.querySelector(`script[src="${src}"]`)) {
-        window.clarity =
-          window.clarity ||
-          (function clarity() {
-            const queued = window.clarity;
-            if (!queued) return;
-            const queue = (queued.q = queued.q || []);
-            queue.push(arguments);
-          } as ClarityFn);
-        const script = document.createElement("script");
-        script.async = true;
-        script.src = src;
-        document.head.appendChild(script);
-      }
-    }
-
+    // Analytics load on the production build only, never on a preview.
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+
+    const { analyticsTags } = siteConfig;
 
     if (analyticsTags.ga4) {
       const ga4 = analyticsTags.ga4;
@@ -53,6 +37,22 @@ export function AnalyticsTags() {
       document.head.appendChild(script);
     }
 
+    if (analyticsTags.clarity) {
+      const clarityId = analyticsTags.clarity;
+      window.clarity =
+        window.clarity ||
+        (function clarity() {
+          const queued = window.clarity;
+          if (!queued) return;
+          const queue = (queued.q = queued.q || []);
+          queue.push(arguments);
+        } as ClarityFn);
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.clarity.ms/tag/${clarityId}`;
+      document.head.appendChild(script);
+    }
+
     if (analyticsTags.gtm) {
       const gtm = analyticsTags.gtm;
       const dataLayer = (window.dataLayer = window.dataLayer || []);
@@ -62,9 +62,26 @@ export function AnalyticsTags() {
       script.src = `https://www.googletagmanager.com/gtm.js?id=${gtm}`;
       document.head.appendChild(script);
     }
+
+    if (analyticsTags.cloudflare) {
+      const script = document.createElement("script");
+      script.defer = true;
+      script.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      script.setAttribute(
+        "data-cf-beacon",
+        JSON.stringify({ token: analyticsTags.cloudflare }),
+      );
+      document.head.appendChild(script);
+    }
+
+    if (analyticsTags.plausible) {
+      const script = document.createElement("script");
+      script.defer = true;
+      script.src = analyticsTags.plausible.src;
+      script.setAttribute("data-domain", analyticsTags.plausible.domain);
+      document.head.appendChild(script);
+    }
   }, []);
 
-  if (!analyticsTags.clarity) return null;
-
-  return <script async src={`https://www.clarity.ms/tag/${analyticsTags.clarity}`} />;
+  return null;
 }
