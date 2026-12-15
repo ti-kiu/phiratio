@@ -6,6 +6,7 @@ const analyticsHosts = [
   "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
   "https://cloudflareinsights.com",
+  "https://plausible.shipsolo.io",
 ].join(" ");
 
 function productionContentSecurityPolicy(): string {
