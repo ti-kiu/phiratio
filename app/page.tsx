@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { HomeExplain } from "@/components/home/HomeExplain";
 import { HomeGuides } from "@/components/home/HomeGuides";
@@ -49,6 +50,13 @@ export default function HomePage() {
       <HomeGuides />
       <HomeExplain />
       <FaqList />
+      <p className="mt-10 max-w-3xl leading-7 text-muted">
+        Prefer an overlay you can drop on any photo? The{" "}
+        <Link className="text-link underline underline-offset-4" href="/templates/">
+          golden ratio face template
+        </Link>{" "}
+        library has transparent PNG and SVG grids for Canva, Figma, and Photoshop.
+      </p>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </main>
   );
