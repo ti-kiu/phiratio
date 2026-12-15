@@ -241,6 +241,14 @@ export default function FacialThirdsTestPage() {
           <p className="mt-2 text-sm leading-6 text-muted">11 ratio checks plus the thirds-and-fifths overlay, computed in your browser.</p>
         </Link>
       </section>
+
+      <p className="mt-4 text-sm text-muted">
+        Want the raw numbers first? The{" "}
+        <Link href="/face-measurements/" className="text-link underline underline-offset-4">
+          face measurements
+        </Link>{" "}
+        guide walks through face length and cheekbone width with a ruler or a photo.
+      </p>
     </main>
   );
 }
