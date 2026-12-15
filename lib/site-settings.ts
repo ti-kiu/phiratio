@@ -2,6 +2,8 @@ type AnalyticsTags = {
   ga4?: string;
   clarity?: string;
   gtm?: string;
+  cloudflare?: string;
+  plausible?: { src: string; domain: string };
 };
 
 export const siteConfig: { analyticsTags: AnalyticsTags } = {
@@ -9,6 +11,11 @@ export const siteConfig: { analyticsTags: AnalyticsTags } = {
     ga4: "G-BGM22RJ6Y6",
     clarity: "zr6rqw0hne",
     gtm: "GTM-W7NWK76W",
+    cloudflare: "2d6cc5055b594666a50c3afc59a10c41",
+    plausible: {
+      src: "https://plausible.shipsolo.io/js/script.js",
+      domain: "phiratio.app",
+    },
   },
 };
 
