@@ -1,14 +1,6 @@
 {
-  // Worker phiratio-web. Deployed via vinext (`npm run deploy:vinext`); this file
-  // declares the D1 database the Worker's event route writes shipsite_events to.
-  // The sentinel database_id is resolved (or the database created) by the deploy
-  // agent in the owner's account under database_name.
-  "name": "phiratio-web",
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "phiratio-events",
-      "database_id": "00000000-0000-0000-0000-000000000000"
-    }
-  ]
+  // Worker phiratio-web. Deployed via vinext (`npm run deploy:vinext`).
+  // No D1 binding: this site has no verified event database. A stand-in
+  // database_id fails Cloudflare deploy, and this repository deploys itself.
+  "name": "phiratio-web"
 }
