@@ -142,6 +142,14 @@ export default function FaceMeasurementsPage() {
           </Link>{" "}
           page shows exactly how much this window choice can move a claimed number.
         </p>
+        <p className="mt-2 leading-7 text-muted">
+          A{" "}
+          <Link className="text-link underline underline-offset-4" href="/golden-ratio-face-examples/#golden-ratio-face-png">
+            golden ratio face PNG
+          </Link>{" "}
+          shows the same construction grid on an example diagram: what the lines mark, how to read them, and how that
+          differs from measuring your own photo on this page.
+        </p>
       </section>
 
       <section className="mt-16 max-w-3xl">
