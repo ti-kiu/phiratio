@@ -1,11 +1,19 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import sampleFace from "@/data/sample-face.json";
+import { measureAll, type LandmarkMap, type MeasurementRow } from "@/lib/geometry";
 import { pageMeta, siteUrl } from "@/lib/seo";
 import {
+  DEFAULT_WINDOW_ID,
+  DESIGN_REFERENCE_SENTENCE,
   formatCatalogReference,
   formatReference,
+  formatSigned,
+  formatValue,
   measurements,
   PHI,
+  referenceFor,
+  rowById,
   windowAboutLabel,
 } from "@/lib/measurements";
 
@@ -128,6 +136,39 @@ const jsonLd = {
   ],
 };
 
+const sampleRows = measureAll(sampleFace.landmarks as LandmarkMap, DEFAULT_WINDOW_ID, false);
+const sampleBarHalfSpan = sampleRows[0]?.barHalfSpan ?? 0.4;
+const alternateWindow = measurements.windows.find((item) => item.id !== DEFAULT_WINDOW_ID);
+
+function printedSampleValue(row: MeasurementRow): string {
+  if (row.value === null) return row.emptyText ?? "not measured";
+  return formatValue(row.value);
+}
+
+function sampleBarWindow(row: MeasurementRow): { min: number; max: number } | null {
+  if (row.reference === null) return null;
+  return {
+    min: row.reference * (1 - row.barHalfSpan),
+    max: row.reference * (1 + row.barHalfSpan),
+  };
+}
+
+function sampleVerdict(row: MeasurementRow): "pass" | "near" | "miss" {
+  if (row.status !== "value" || row.value === null || row.reference === null) return "miss";
+  const decimals = measurements.wording.differenceDecimals;
+  const printedDifference = Math.abs(row.value - row.reference).toFixed(decimals);
+  if (printedDifference === Number(0).toFixed(decimals)) return "pass";
+  const half = Math.abs(row.reference) * row.barHalfSpan;
+  if (Math.abs(row.value - row.reference) <= half) return "near";
+  return "miss";
+}
+
+function sampleWindowText(row: MeasurementRow): string {
+  const definition = rowById(row.id);
+  if (!definition?.windowDependent) return "Independent of the measuring window";
+  return windowAboutLabel(DEFAULT_WINDOW_ID);
+}
+
 export default function GoldenRatioFaceExamplesPage() {
   return (
     <main className="mx-auto max-w-[1120px] px-4 py-12 min-[900px]:px-12">
@@ -242,6 +283,138 @@ export default function GoldenRatioFaceExamplesPage() {
           <h2 className="text-lg text-ink">Calculator</h2>
           <p className="mt-2 text-sm leading-6 text-muted">Every example on this page, computed from one photo.</p>
         </Link>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">One sample, all eleven numbers</h2>
+        <p className="mt-4 leading-7 text-ink">
+          The diagram is the sample the homepage calculator loads, at /sample/sample-face.png. The seventeen landmarks
+          are the ones shipped with that sample. With the open-mouth option left off and the measuring window left at its
+          default, the calculator prints the eleven numbers below, to the three decimals the results panel uses. They are
+          readings on this sample, not the reference column from the table above.
+        </p>
+        <figure className="mt-6 max-w-sm">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/sample/sample-face.png"
+            alt="Sample face diagram used by the homepage calculator"
+            width={sampleFace.width}
+            height={sampleFace.height}
+            className="h-auto w-full rounded-2xl border border-line"
+          />
+          <figcaption className="mt-2 text-sm leading-6 text-muted">
+            The site sample, public/sample/sample-face.png. The calculator places the 17 points on this image.
+          </figcaption>
+        </figure>
+        <ol className="mt-6 list-decimal space-y-3 pl-5 leading-7 text-ink">
+          {sampleRows.map((row) => (
+            <li key={row.id}>
+              <span className="font-semibold">{row.name}</span>
+              {": "}
+              <span className="tabular-nums">{printedSampleValue(row)}</span>
+              {row.difference !== null ? (
+                <span className="text-muted">
+                  {" "}
+                  (difference {formatSigned(row.difference)})
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+        <Link
+          className="mt-8 inline-flex items-center justify-center bg-ink px-7 py-3.5 rounded-lg font-semibold text-paper hover:opacity-90 transition"
+          href="/"
+        >
+          Confirm the 17 points in the calculator →
+        </Link>
+        <p className="mt-3 text-sm leading-6 text-muted">
+          Open the homepage calculator, choose the sample photo, and confirm the 17 points and the eleven labels. Leave
+          the measuring window at {windowAboutLabel(DEFAULT_WINDOW_ID)}, and leave &ldquo;Mouth is slightly open, or the
+          person is laughing&rdquo; unchecked.
+        </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">The window used for each number</h2>
+        <p className="mt-4 leading-7 text-ink">
+          The homepage calculator opens on {windowAboutLabel(DEFAULT_WINDOW_ID)}. That is the window these eleven numbers
+          use. Only the window-dependent rows change if you switch
+          {alternateWindow ? ` to ${alternateWindow.uiLabel}` : " windows"}. The other rows are independent of the
+          measuring window. Pass, near, and miss in the next section use the interval the results bar already draws: the
+          reference, plus or minus {sampleBarHalfSpan} times that reference. A mark outside that span is clamped to the
+          edge of the bar.
+        </p>
+        <ol className="mt-6 list-decimal space-y-3 pl-5 leading-7 text-ink">
+          {sampleRows.map((row) => {
+            const definition = rowById(row.id);
+            const entry = definition ? referenceFor(definition, DEFAULT_WINDOW_ID) : null;
+            const bounds = sampleBarWindow(row);
+            return (
+              <li key={row.id}>
+                <span className="font-semibold">{row.name}</span>
+                {" ("}
+                <span className="tabular-nums">{printedSampleValue(row)}</span>
+                {"): "}
+                {sampleWindowText(row)}
+                {entry ? (
+                  <>
+                    {". Reference "}
+                    <span className="tabular-nums">{formatCatalogReference(entry)}</span>
+                    {` (${entry.label})`}
+                    {entry.alsoDescribedAs ? `, ${entry.alsoDescribedAs}` : ""}
+                  </>
+                ) : null}
+                {bounds ? (
+                  <>
+                    {". Bar window "}
+                    <span className="tabular-nums">
+                      {formatValue(bounds.min)} to {formatValue(bounds.max)}
+                    </span>
+                  </>
+                ) : null}
+                .
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">Pass, near, or miss on that sample</h2>
+        <p className="mt-4 leading-7 text-ink">{DESIGN_REFERENCE_SENTENCE}</p>
+        <p className="mt-4 leading-7 text-ink">
+          Pass means the signed difference prints as 0.000, the same three decimals as the results panel. Near means the
+          difference is not zero, but the measured mark still sits inside the bar window listed above. Miss means the mark
+          falls outside that window. These words are not a score, a rank, or a verdict on appearance.
+        </p>
+        <ol className="mt-6 list-decimal space-y-3 pl-5 leading-7 text-ink">
+          {sampleRows.map((row) => (
+            <li key={row.id}>
+              <span className="font-semibold">{row.name}</span>
+              {": "}
+              <span className="tabular-nums">{printedSampleValue(row)}</span>
+              {row.difference !== null ? (
+                <>
+                  {", difference "}
+                  <span className="tabular-nums">{formatSigned(row.difference)}</span>
+                </>
+              ) : null}
+              {", window "}
+              {sampleWindowText(row)}
+              {", "}
+              <span className="font-semibold">{sampleVerdict(row)}</span>
+              {row.interpretation ? <span className="mt-1 block text-sm leading-6 text-muted">{row.interpretation}</span> : null}
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 leading-7 text-ink">
+          Confirm the 17 points and the eleven labels in the{" "}
+          <Link className="text-link underline underline-offset-4" href="/">
+            homepage calculator
+          </Link>
+          . The eleven labels there are the measurement names and reference labels this sample uses. The pass, near, or miss
+          word on each row follows from the value and the window above.
+        </p>
       </section>
     </main>
   );
