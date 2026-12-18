@@ -229,7 +229,7 @@ export default function FacialThirdsTestPage() {
   const preset = samplePreset();
   return (
     <main
-      className="mx-auto max-w-[1120px] px-4 pt-4 pb-12 min-[900px]:px-12 min-[900px]:py-12"
+      className="facial-thirds-page mx-auto max-w-[1120px] px-4 pt-4 pb-12 min-[900px]:px-12 min-[900px]:py-12"
       data-record={STRATEGY_RECORD}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -241,7 +241,117 @@ export default function FacialThirdsTestPage() {
         </p>
       </section>
 
-      <div className="mt-4">
+      <style>{`
+        /* Keep this page's photo input inside the first viewport at 320x568 and on desktop. */
+        .facial-thirds-tool #measure-embed {
+          position: relative;
+          padding-top: 4.75rem;
+          overflow: visible;
+        }
+        .facial-thirds-tool input[type="file"] {
+          position: absolute !important;
+          top: 0.7rem;
+          left: 0;
+          z-index: 2;
+          display: block !important;
+          box-sizing: border-box;
+          width: 100% !important;
+          max-width: min(100%, 40rem);
+          height: auto !important;
+          min-width: 0 !important;
+          min-height: 3.25rem !important;
+          margin: 0 !important;
+          padding: 0.45rem 0.6rem !important;
+          overflow: visible !important;
+          clip: auto !important;
+          clip-path: none !important;
+          -webkit-clip-path: none !important;
+          white-space: normal !important;
+          border: 1px solid #c9c2b4 !important;
+          border-radius: 0.5rem;
+          background: #fffdf8 !important;
+          color: #241f18;
+          font-size: 1rem;
+          line-height: 1.25rem;
+          visibility: visible !important;
+          opacity: 1 !important;
+        }
+        .facial-thirds-tool input[type="file"]::file-selector-button {
+          margin-right: 0.75rem;
+          border: 0;
+          border-radius: 0.5rem;
+          background: #241f18;
+          color: #fffdf8;
+          font: inherit;
+          font-size: 0.875rem;
+          font-weight: 600;
+          line-height: 1.25rem;
+          padding: 0.35rem 0.8rem;
+          cursor: pointer;
+        }
+        @media (max-width: 480px) and (max-height: 700px) {
+          .facial-thirds-page {
+            padding-top: 0.35rem;
+          }
+          .facial-thirds-page > section:first-of-type h1 {
+            font-size: 1.35rem;
+            line-height: 1.15;
+          }
+          .facial-thirds-page > section:first-of-type > p {
+            margin-top: 0.3rem;
+            font-size: 0.8125rem;
+            line-height: 1.3;
+          }
+          .facial-thirds-tool {
+            margin-top: 0.35rem;
+          }
+          .facial-thirds-tool #measure-embed {
+            padding-top: 3.5rem;
+          }
+          .facial-thirds-tool input[type="file"] {
+            top: 0.35rem;
+            min-height: 2.75rem !important;
+            padding: 0.3rem 0.45rem !important;
+          }
+          .facial-thirds-tool [data-embed-section="upload-eye-line"] h2 {
+            font-size: 1.05rem;
+            line-height: 1.2;
+          }
+          .facial-thirds-tool [data-embed-section="upload-eye-line"] > div {
+            display: flex;
+            flex-direction: column;
+          }
+          .facial-thirds-tool [data-embed-section="upload-eye-line"] .rounded-2xl {
+            order: -1;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+            padding: 0.45rem 0.55rem;
+          }
+          .facial-thirds-tool [data-embed-section="upload-eye-line"] .rounded-2xl > svg {
+            display: none;
+          }
+          .facial-thirds-tool [data-embed-section="upload-eye-line"] .mt-6 {
+            margin-top: 0.4rem;
+          }
+          .facial-thirds-tool [data-embed-section="upload-eye-line"] .mt-3 {
+            margin-top: 0.25rem;
+          }
+          .facial-thirds-tool [data-embed-section="upload-eye-line"] .mt-2 {
+            margin-top: 0.15rem;
+          }
+          .facial-thirds-tool [data-embed-section="upload-eye-line"] p {
+            font-size: 0.8125rem;
+            line-height: 1.3;
+          }
+          .facial-thirds-tool [data-embed-section="upload-eye-line"] button {
+            height: 2.25rem;
+            min-height: 0;
+            padding-top: 0.15rem;
+            padding-bottom: 0.15rem;
+          }
+        }
+      `}</style>
+      <div className="facial-thirds-tool mt-3 min-[900px]:mt-4">
         <EmbedMeasure mode="thirds" />
       </div>
 
