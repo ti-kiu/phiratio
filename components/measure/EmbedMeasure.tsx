@@ -658,6 +658,7 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
       case "upload-eye-line":
         return (
           <>
+            <div className="order-2 relative z-0 mt-4 min-w-0">
             {mode === "symmetry" ? (
               <p className="leading-7 text-ink">
                 Upload a photo for this face symmetry test, then confirm the landmarks on the photo.
@@ -677,9 +678,10 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
               <Info className="mt-0.5 shrink-0" aria-hidden="true" size={18} />
               {PHOTO_TIP}
             </p>
+            </div>
             {photo ? (
-              <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-white">
-                <div className="flex flex-wrap items-center gap-3 border-b border-line px-3 py-3 text-sm">
+              <div className="measure-tool-input order-1 relative z-[1] min-w-0 max-w-full overflow-hidden rounded-2xl border border-line bg-white" data-measure-tool="true">
+                <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 border-b border-line px-3 py-2 text-sm min-[960px]:gap-3 min-[960px]:py-3">
                   <span className="font-semibold tracking-[0.14em] text-muted">VIEW</span>
                   <button type="button" aria-label="Zoom out" className="rounded p-1 hover:bg-[#f3f0e8]" onClick={() => setZoom(Math.max(0.1, (zoom === "fit" ? fitScale : zoom) / 1.25))}>
                     <Minus size={16} />
@@ -706,8 +708,8 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
                     Remove photo
                   </button>
                 </div>
-                <div className="grid min-[960px]:grid-cols-[minmax(0,1fr)_22rem]">
-                  <div ref={stageRef} className="relative h-[28rem] overflow-auto bg-[#efeae0] min-[960px]:h-[40rem]" style={{ backgroundImage: "linear-gradient(to right, rgba(36,31,24,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(36,31,24,0.06) 1px, transparent 1px)", backgroundSize: "32px 32px" }}>
+                <div className="grid min-w-0 grid-cols-1">
+                  <div ref={stageRef} className="measure-stage relative h-[28rem] w-full min-w-0 overflow-auto bg-[#efeae0] min-[960px]:h-[40rem]" style={{ backgroundImage: "linear-gradient(to right, rgba(36,31,24,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(36,31,24,0.06) 1px, transparent 1px)", backgroundSize: "32px 32px" }}>
                     <div className="relative" style={{ width: photo.width * scale, height: photo.height * scale }}>
                       {/* User and sample images are local blobs or same-origin artwork. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -764,7 +766,7 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
                       </svg>
                     </div>
                   </div>
-                  <div className="border-t border-line p-4 min-[960px]:border-l min-[960px]:border-t-0 min-[960px]:p-5">
+                  <div className="min-w-0 border-t border-line p-4 min-[960px]:p-5">
                     {nextLandmark ? (
                       <p className="mb-4 text-sm leading-6 text-ink">
                         Click the photo to place: <span className="font-semibold">{nextLandmark.label}</span>. {nextLandmark.hint}
@@ -817,7 +819,8 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
               </div>
             ) : (
               <div
-                className={`mt-4 rounded-2xl border border-dashed px-5 py-8 text-center ${dragOver ? "border-gold bg-[#f7f1e2]" : "border-[#c9c2b4] bg-[#f7f4ee]"}`}
+                data-measure-tool="true"
+                className={`measure-tool-input order-1 relative z-[1] mt-0 flex min-w-0 max-w-full flex-col items-stretch rounded-2xl border border-dashed px-3 py-4 text-center min-[960px]:px-5 min-[960px]:py-8 ${dragOver ? "border-gold bg-[#f7f1e2]" : "border-[#c9c2b4] bg-[#f7f4ee]"}`}
                 onDragOver={(event) => {
                   event.preventDefault();
                   setDragOver(true);
@@ -853,9 +856,15 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
                 <input
                   ref={inputRef}
                   data-testid="photo-input"
-                  className="sr-only"
+                  className="measure-file-input"
                   type="file"
                   accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif,.jpg,.jpeg,.png,.webp"
+                  aria-label="Upload a photo to measure"
+                  onClick={(event) => {
+                    if (window.localStorage.getItem(AGE_STORAGE_KEY) === "yes") return;
+                    event.preventDefault();
+                    ensureAge(() => inputRef.current?.click());
+                  }}
                   onChange={(event) => {
                     const file = event.target.files?.[0];
                     event.target.value = "";
@@ -870,6 +879,7 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
                 ) : null}
               </div>
             )}
+            <div className="order-3 min-w-0">
             {photo?.kind === "sample" ? <p className="mt-3 text-sm text-muted">{ARTWORK_CAPTION}</p> : null}
             <p className="mt-4 text-sm leading-6 text-ink" role="status">
               {payload.eyeLineLevel
@@ -885,6 +895,7 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
                 <p className="mt-3 text-sm text-ink">{AGE_NOTE}</p>
               </>
             ) : null}
+            </div>
           </>
         );
       case "mirror-checks":
@@ -1084,7 +1095,7 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
         data-embed-ready={payload.ready ? "yes" : "no"}
         data-embed-reason={payload.reason ?? ""}
         data-embed-closeness={payload.closeness}
-        className="mx-auto max-w-[1120px]"
+        className="relative mx-auto w-full min-w-0 max-w-[1120px]"
       >
         {title ? <div className="mb-6">{title}</div> : null}
         <p className="sr-only" aria-live="polite">
@@ -1096,10 +1107,11 @@ export function EmbedMeasure({ mode, sections, title }: EmbedMeasureProps) {
             id={`embed-${section.key}`}
             data-embed-section={section.key}
             data-section-title={section.title}
-            className={index === 0 ? "" : "mt-10"}
+            data-measure-results={index === 0 ? undefined : "true"}
+            className={index === 0 ? "min-w-0 max-w-full" : "measure-answer mt-10 min-w-0 max-w-full"}
           >
             <h2 className="text-2xl text-ink">{section.title}</h2>
-            <div className="mt-4">{contentFor(section.key)}</div>
+            <div className="mt-4 flex min-w-0 max-w-full flex-col">{contentFor(section.key)}</div>
           </section>
         ))}
       </div>
