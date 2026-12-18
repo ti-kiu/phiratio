@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { EmbedMeasure } from "@/components/measure/EmbedMeasure";
+import { FACE_LENGTH_BLOCKS } from "@/lib/copy";
 import { pageMeta, siteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -161,6 +162,9 @@ const jsonLd = {
   ],
 };
 
+const [faceLengthDefinition, faceLengthAnswer, faceLengthExample, oblongVersusOval, faceLengthCheck] =
+  FACE_LENGTH_BLOCKS;
+
 export default function FaceShapeGuidePage() {
   return (
     <main className="mx-auto max-w-[1120px] px-4 py-12 min-[900px]:px-12">
@@ -168,6 +172,12 @@ export default function FaceShapeGuidePage() {
 
       <section className="max-w-3xl">
         <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">Face Shape Guide</h1>
+        <p className="mt-5 text-lg leading-8 text-ink" id="face-length">
+          {faceLengthDefinition}
+        </p>
+        <p className="mt-3 text-sm leading-6 text-muted">
+          Use <a href="#site-tool-slot" className="text-link underline underline-offset-4">this page&apos;s measure tool</a> on the photo to read face length and face width, compare to face shape, and not score.
+        </p>
         <p className="mt-5 text-lg leading-8 text-ink">
           This face shape guide is how to tell face shape from landmarks the site tool already places. Read face
           length, cheek width, forehead width, and jaw width, then match a square oval diamond round heart face — or
@@ -233,6 +243,27 @@ export default function FaceShapeGuidePage() {
           </Link>{" "}
           — a turned head can throw the width measurements off.
         </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl" id="face-length-answer">
+        <h2 className="text-3xl text-ink">Verifiable face length answer</h2>
+        <p className="mt-3 leading-7 text-ink">{faceLengthDefinition}</p>
+        <p className="mt-3 leading-7 text-ink">{faceLengthAnswer}</p>
+      </section>
+
+      <section className="mt-16 max-w-3xl" id="face-length-example">
+        <h2 className="text-3xl text-ink">One worked example with landmarks and numbers</h2>
+        <p className="mt-3 leading-7 text-ink">{faceLengthExample}</p>
+      </section>
+
+      <section className="mt-16 max-w-3xl" id="oblong-versus-oval">
+        <h2 className="text-3xl text-ink">How face length splits oblong from oval</h2>
+        <p className="mt-3 leading-7 text-ink">{oblongVersusOval}</p>
+      </section>
+
+      <section className="mt-16 max-w-3xl" id="face-length-check">
+        <h2 className="text-3xl text-ink">Check the same photo on this page&apos;s measure tool</h2>
+        <p className="mt-3 leading-7 text-ink">{faceLengthCheck}</p>
       </section>
 
       <section className="mt-16 max-w-3xl" id="ratio-rows">
