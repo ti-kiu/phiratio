@@ -62,3 +62,86 @@
   background-size: 28px 28px;
   background-position: 0 0, 0 14px, 14px -14px, -14px 0;
 }
+
+/* Photo input stays visible at 320×568 and desktop; answers cannot cover it. */
+[data-testid="photo-input"],
+.measure-file-input {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 2.75rem !important;
+  margin: 0 0 0.75rem !important;
+  padding: 0.25rem 0 !important;
+  overflow: visible !important;
+  clip: unset !important;
+  clip-path: none !important;
+  white-space: normal !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-sizing: border-box;
+  order: -1;
+  flex: 0 0 auto;
+  color: #241f18;
+  font-size: 0.875rem;
+}
+
+[data-testid="photo-input"]::file-selector-button,
+.measure-file-input::file-selector-button {
+  margin-right: 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #241f18;
+  color: #fffdf8;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.measure-tool-input,
+[data-measure-tool="true"] {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.measure-tool-input button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.measure-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 8rem;
+  max-height: calc(100vh - 8rem);
+  max-height: calc(100dvh - 8rem);
+}
+
+.measure-answer,
+[data-measure-results="true"] {
+  position: static;
+  z-index: 0;
+  clear: both;
+  float: none;
+  max-width: 100%;
+}
+
+@media (max-height: 640px) {
+  .measure-stage {
+    max-height: calc(100vh - 14rem);
+    max-height: calc(100dvh - 14rem);
+  }
+}
+
+@media (max-width: 420px) and (max-height: 640px) {
+  section:has([data-testid="photo-input"]) {
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+  }
+}

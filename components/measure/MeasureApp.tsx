@@ -340,8 +340,8 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
             <Info className="mt-0.5 shrink-0" aria-hidden="true" size={18} />
             {PHOTO_TIP}
           </p>
-          <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
-            <div className="flex flex-wrap items-center gap-3 border-b border-line px-3 py-3 text-sm">
+          <div className="measure-tool-input relative z-[1] mt-6 min-w-0 max-w-full overflow-hidden rounded-2xl border border-line bg-white" data-measure-tool="true">
+            <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 border-b border-line px-3 py-2 text-sm min-[960px]:gap-3 min-[960px]:py-3">
               <span className="font-semibold tracking-[0.14em] text-muted">VIEW</span>
               <button type="button" aria-label="Zoom out" className="rounded p-1 hover:bg-[#f3f0e8]" onClick={() => setZoom(Math.max(0.1, (zoom === "fit" ? fitScale : zoom) / 1.25))}>
                 <Minus size={16} />
@@ -369,8 +369,8 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
                 Remove photo
               </button>
             </div>
-            <div className="grid min-[960px]:grid-cols-[minmax(0,1fr)_22rem]">
-              <div ref={stageRef} className="relative h-[28rem] overflow-auto bg-[#efeae0] min-[960px]:h-[40rem]" style={{ backgroundImage: "linear-gradient(to right, rgba(36,31,24,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(36,31,24,0.06) 1px, transparent 1px)", backgroundSize: "32px 32px" }}>
+            <div className="grid min-w-0 grid-cols-1">
+              <div ref={stageRef} className="measure-stage relative h-[28rem] w-full min-w-0 overflow-auto bg-[#efeae0] min-[960px]:h-[40rem]" style={{ backgroundImage: "linear-gradient(to right, rgba(36,31,24,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(36,31,24,0.06) 1px, transparent 1px)", backgroundSize: "32px 32px" }}>
                 <div className="relative" style={{ width: photo.width * scale, height: photo.height * scale }}>
                   {/* User and sample images are local blobs or same-origin artwork. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -427,7 +427,7 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
                   </svg>
                 </div>
               </div>
-              <div className="border-t border-line p-4 min-[960px]:border-l min-[960px]:border-t-0 min-[960px]:p-5">
+              <div className="min-w-0 border-t border-line p-4 min-[960px]:p-5">
                 {nextLandmark ? (
                   <p className="mb-4 text-sm leading-6 text-ink">
                     Click the photo to place: <span className="font-semibold">{nextLandmark.label}</span>. {nextLandmark.hint}
@@ -440,7 +440,6 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
                 ) : (
                   <p className="mb-4 text-sm leading-6 text-muted">Drag a point to adjust it. Arrow keys nudge the selected point.</p>
                 )}
-                <ResultsPanel rows={rows} windowId={windowId} onWindow={setWindowId} mouthOpen={mouthOpen} onMouth={setMouthOpen} />
                 <div className="mt-5 grid gap-3" data-export-gate={embedded ? "true" : undefined}>
                   <Button variant="outline" onClick={() => exportPng("preview")}>
                     Export a preview with watermark
@@ -465,6 +464,9 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
                 </div>
               </div>
             </div>
+          </div>
+          <div className="measure-answer mt-6 min-w-0 max-w-full" data-measure-results="true">
+            <ResultsPanel rows={rows} windowId={windowId} onWindow={setWindowId} mouthOpen={mouthOpen} onMouth={setMouthOpen} />
           </div>
           {photo.kind === "sample" ? <p className="mt-3 text-sm text-muted">{ARTWORK_CAPTION}</p> : null}
         </section>
@@ -492,7 +494,7 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
           )}
           <div>
             <div
-              className={`rounded-2xl border border-dashed px-5 py-8 text-center min-[960px]:px-8 min-[960px]:py-10 ${dragOver ? "border-gold bg-[#f7f1e2]" : "border-[#c9c2b4] bg-[#f7f4ee]"}`}
+              className={`measure-tool-input relative z-[1] flex min-w-0 max-w-full flex-col items-stretch rounded-2xl border border-dashed px-3 py-4 text-center min-[960px]:px-8 min-[960px]:py-10 ${dragOver ? "border-gold bg-[#f7f1e2]" : "border-[#c9c2b4] bg-[#f7f4ee]"}`}
               onDragOver={(event) => {
                 event.preventDefault();
                 setDragOver(true);
@@ -528,9 +530,15 @@ export function MeasureApp({ embedded = false }: MeasureAppProps = {}) {
               <input
                 ref={inputRef}
                 data-testid="photo-input"
-                className="sr-only"
+                className="measure-file-input"
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif,.jpg,.jpeg,.png,.webp"
+                aria-label="Upload a photo to measure"
+                onClick={(event) => {
+                  if (window.localStorage.getItem(AGE_STORAGE_KEY) === "yes") return;
+                  event.preventDefault();
+                  ensureAge(() => inputRef.current?.click());
+                }}
                 onChange={(event) => {
                   const file = event.target.files?.[0];
                   event.target.value = "";
