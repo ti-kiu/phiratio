@@ -1,13 +1,156 @@
 import Link from "next/link";
 import { EmbedMeasure } from "@/components/measure/EmbedMeasure";
+import sampleFace from "@/data/sample-face.json";
+import { measureAll, rollFrame, type LandmarkMap } from "@/lib/geometry";
 import { pageMeta, siteUrl } from "@/lib/seo";
-import { formatReference, PHI, rowById } from "@/lib/measurements";
+import {
+  DEFAULT_WINDOW_ID,
+  formatCatalogReference,
+  formatReference,
+  formatValue,
+  PHI,
+  referenceFor,
+  rowById,
+  windowAboutLabel,
+  windowById,
+} from "@/lib/measurements";
 
 const PHI_TEXT = formatReference(PHI);
 const midFaceValue = rowById("mid-face-over-lower-face")?.references.independent?.value;
 const MID_FACE_GUIDE = midFaceValue === 1 ? "1.0" : midFaceValue != null ? formatReference(midFaceValue) : "1.0";
 const chinClassic = rowById("chin-length-over-nose-to-mouth")?.classicThirdsComparison;
 const CLASSIC_THIRDS_SPLIT = chinClassic != null ? String(chinClassic) : "2";
+
+// strat-2026-12-18-cef7b3ce — content record only, not a tracking event.
+const STRATEGY_RECORD = "strat-2026-12-18-cef7b3ce";
+
+const PASS_GAP = 0.05;
+const NEAR_GAP = 0.15;
+const EQUAL_THIRD = 1 / 3;
+const SAMPLE_BROW_LEFT = "brow-peak-photo-left";
+const SAMPLE_BROW_RIGHT = "brow-peak-photo-right";
+const SAMPLE_SUBNASALE = "subnasale";
+const SAMPLE_MENTON = "menton";
+const SAMPLE_EYE_LEFT = "endocanthion-photo-left";
+const SAMPLE_EYE_RIGHT = "endocanthion-photo-right";
+
+type Band = "pass" | "near" | "miss";
+
+type SampleReading = {
+  name: string;
+  value: number;
+  reference: number;
+  referenceLabel: string;
+  difference: number;
+  band: Band;
+};
+
+type SamplePreset = {
+  windowLabel: string;
+  topLandmark: string;
+  rollDegrees: number;
+  upperPx: number;
+  middlePx: number;
+  lowerPx: number;
+  totalPx: number;
+  browY: number;
+  topY: number;
+  subnasaleY: number;
+  mentonY: number;
+  points: { id: string; x: number; y: number }[];
+  readings: SampleReading[];
+};
+
+function bandFor(difference: number): Band {
+  const gap = Math.abs(difference);
+  if (gap <= PASS_GAP) return "pass";
+  if (gap <= NEAR_GAP) return "near";
+  return "miss";
+}
+
+function precise(value: number): string {
+  return String(Math.round(value * 1000000) / 1000000);
+}
+
+function samplePreset(): SamplePreset | null {
+  const landmarks = sampleFace.landmarks as LandmarkMap;
+  const windowId = DEFAULT_WINDOW_ID;
+  const frame = rollFrame(landmarks);
+  const source = frame.ready ? frame.corrected : landmarks;
+  const topLandmark = windowById(windowId).topLandmark;
+  const top = source[topLandmark];
+  const browLeft = source[SAMPLE_BROW_LEFT];
+  const browRight = source[SAMPLE_BROW_RIGHT];
+  const subnasale = source[SAMPLE_SUBNASALE];
+  const menton = source[SAMPLE_MENTON];
+  if (!top || !browLeft || !browRight || !subnasale || !menton) return null;
+
+  const browY = (browLeft.y + browRight.y) / 2;
+  const upperPx = Math.abs(browY - top.y);
+  const middlePx = Math.abs(subnasale.y - browY);
+  const lowerPx = Math.abs(menton.y - subnasale.y);
+  const totalPx = upperPx + middlePx + lowerPx;
+  if (!(totalPx > 0) || !(lowerPx > 0)) return null;
+
+  const measured = measureAll(landmarks, windowId, false);
+  const mid = measured.find((row) => row.id === "mid-face-over-lower-face");
+  const midEntry = rowById("mid-face-over-lower-face");
+  const midReference = mid?.reference ?? (midEntry ? referenceFor(midEntry, windowId).value : 1);
+  const midValue = mid?.status === "value" && mid.value != null ? mid.value : middlePx / lowerPx;
+  const midDifference = mid?.difference ?? midValue - midReference;
+  const midLabel = midEntry ? formatCatalogReference(referenceFor(midEntry, windowId)) : formatValue(midReference);
+
+  const share = (value: number, name: string): SampleReading => {
+    const difference = value - EQUAL_THIRD;
+    return {
+      name,
+      value,
+      reference: EQUAL_THIRD,
+      referenceLabel: formatValue(EQUAL_THIRD),
+      difference,
+      band: bandFor(difference),
+    };
+  };
+
+  const seen = new Set<string>();
+  const points = [topLandmark, SAMPLE_BROW_LEFT, SAMPLE_BROW_RIGHT, SAMPLE_EYE_LEFT, SAMPLE_EYE_RIGHT, SAMPLE_SUBNASALE, SAMPLE_MENTON].flatMap(
+    (id) => {
+      if (seen.has(id)) return [];
+      seen.add(id);
+      const point = landmarks[id];
+      if (!point) return [];
+      return [{ id, x: point.x, y: point.y }];
+    },
+  );
+
+  return {
+    windowLabel: windowAboutLabel(windowId),
+    topLandmark,
+    rollDegrees: frame.ready ? (frame.roll * 180) / Math.PI : 0,
+    upperPx,
+    middlePx,
+    lowerPx,
+    totalPx,
+    browY,
+    topY: top.y,
+    subnasaleY: subnasale.y,
+    mentonY: menton.y,
+    points,
+    readings: [
+      share(upperPx / totalPx, "Upper third"),
+      share(middlePx / totalPx, "Middle third"),
+      share(lowerPx / totalPx, "Lower third"),
+      {
+        name: mid?.name ?? "Mid-face height / lower-face height",
+        value: midValue,
+        reference: midReference,
+        referenceLabel: midLabel,
+        difference: midDifference,
+        band: bandFor(midDifference),
+      },
+    ],
+  };
+}
 
 export const metadata = pageMeta({
   title: "Facial Thirds Test — Check Your Facial Thirds From a Photo",
@@ -83,12 +226,143 @@ const jsonLd = {
 };
 
 export default function FacialThirdsTestPage() {
+  const preset = samplePreset();
   return (
-    <main className="mx-auto max-w-[1120px] px-4 py-12 min-[900px]:px-12">
+    <main
+      className="mx-auto max-w-[1120px] px-4 pt-4 pb-12 min-[900px]:px-12 min-[900px]:py-12"
+      data-record={STRATEGY_RECORD}
+    >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="max-w-3xl">
         <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">Facial Thirds Test</h1>
-        <p className="mt-5 text-lg leading-8 text-ink">
+        <p className="mt-3 text-sm leading-6 text-ink">
+          Upload a photo in this page&rsquo;s tool to read the upper, middle, and lower facial thirds and the midface to
+          lower face ratio, with no score.
+        </p>
+      </section>
+
+      <div className="mt-4">
+        <EmbedMeasure mode="thirds" />
+      </div>
+
+      <section className="mt-16 max-w-3xl" id="sample-preset-readings">
+        <h2 className="text-3xl text-ink">Sample preset: the four readings</h2>
+        {preset ? (
+          <>
+            <p className="mt-3 leading-7 text-muted">
+              On this facial thirds test, the sample preset is the still the tool loads ({sampleFace.src}) with its
+              landmarks, on the default measuring window ({preset.windowLabel}). The four readings are the upper, middle,
+              and lower facial thirds plus the midface to lower face ratio. Each is labeled pass, near, or miss. There is
+              no score.
+            </p>
+            <ul className="mt-6 divide-y divide-line border-y border-line">
+              {preset.readings.map((reading) => (
+                <li key={reading.name} className="py-4 flex gap-5 items-baseline">
+                  <span className="shrink-0 w-16 text-sm font-semibold text-ink">{reading.band}</span>
+                  <div>
+                    <h3 className="font-semibold text-ink">{reading.name}</h3>
+                    <p className="mt-1 text-sm leading-6 text-muted">
+                      {precise(reading.value)} against reference {precise(reading.reference)} ({reading.referenceLabel} in
+                      the tool).
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p className="mt-3 leading-7 text-muted">
+            The sample preset could not be measured from its landmarks. There is no score.
+          </p>
+        )}
+      </section>
+
+      <section className="mt-16 max-w-3xl" id="recompute-sample-preset">
+        <h2 className="text-3xl text-ink">How to recompute them</h2>
+        {preset ? (
+          <>
+            <p className="mt-3 leading-7 text-muted">
+              Repeat the same arithmetic the measurement helpers use on this sample preset. Shares use the leveled
+              window. The midface to lower face ratio is middle pixels divided by lower pixels.
+            </p>
+            <ol className="mt-4 space-y-3 leading-7 text-ink list-decimal pl-5">
+              <li>
+                Start from the placed sample landmarks:{" "}{preset.points.map((point) => `${point.id} (${precise(point.x)}, ${precise(point.y)})`).join("; ")}.
+              </li>
+              <li>
+                Level the eye line on the two inner eye corners, the same roll correction the helper uses. Roll is{" "}
+                {precise(preset.rollDegrees)}°.{" "}
+                {Math.abs(preset.rollDegrees) < 0.001
+                  ? "The eye line is already level, so corrected y matches the placed y."
+                  : "Use the corrected y values, not the placed y, once the eye line is level."}{" "}
+                Window top ({preset.topLandmark}) y = {precise(preset.topY)}. Brow line y = ({SAMPLE_BROW_LEFT} y +{" "}
+                {SAMPLE_BROW_RIGHT} y) / 2 = {precise(preset.browY)}. Subnasale y = {precise(preset.subnasaleY)}. Menton y
+                = {precise(preset.mentonY)}.
+              </li>
+              <li>
+                Upper pixels = |{precise(preset.browY)} minus {precise(preset.topY)}| = {precise(preset.upperPx)}. Middle
+                pixels = |{precise(preset.subnasaleY)} minus {precise(preset.browY)}| = {precise(preset.middlePx)}. Lower
+                pixels = |{precise(preset.mentonY)} minus {precise(preset.subnasaleY)}| = {precise(preset.lowerPx)}. Sum ={" "}
+                {precise(preset.totalPx)}.
+              </li>
+              <li>
+                Upper share = {precise(preset.upperPx)} / {precise(preset.totalPx)} = {precise(preset.readings[0].value)}.
+                Middle share = {precise(preset.middlePx)} / {precise(preset.totalPx)} = {precise(preset.readings[1].value)}.
+                Lower share = {precise(preset.lowerPx)} / {precise(preset.totalPx)} = {precise(preset.readings[2].value)}.
+                Each reference is 1/3 ({precise(EQUAL_THIRD)}).
+              </li>
+              <li>
+                Midface to lower face ratio = {precise(preset.middlePx)} / {precise(preset.lowerPx)} ={" "}
+                {precise(preset.readings[3].value)}. Its reference is {precise(preset.readings[3].reference)} ({" "}
+                {preset.readings[3].referenceLabel} in the tool), the catalog value for mid-face height / lower-face
+                height. Difference = value minus reference.
+              </li>
+            </ol>
+          </>
+        ) : (
+          <p className="mt-3 leading-7 text-muted">
+            Level the eye line, divide each third by the sum of the three bands, and divide mid-face pixels by lower-face
+            pixels. There is no score.
+          </p>
+        )}
+      </section>
+
+      <section className="mt-16 max-w-3xl" id="pass-near-miss">
+        <h2 className="text-3xl text-ink">Pass, near, or miss, not a score</h2>
+        <p className="mt-3 leading-7 text-muted">
+          Pass is within 0.05 of the reference. Near is within 0.15. Anything farther is miss. The label uses the
+          unrounded difference. Pass, near, and miss are not a score, a rank, or a verdict on the face.
+        </p>
+        {preset ? (
+          <ul className="mt-4 space-y-2 leading-7 text-ink list-disc pl-5">
+            {preset.readings.map((reading) => (
+              <li key={reading.name}>
+                {reading.name}: {reading.band}. Difference {precise(reading.difference)} (value {precise(reading.value)}{" "}
+                minus reference {precise(reading.reference)}).
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <p className="mt-4 leading-7 text-muted">There is no combined score.</p>
+      </section>
+
+      <section className="mt-16 max-w-3xl" id="same-preset-tool">
+        <h2 className="text-3xl text-ink">Same preset, back to the tool</h2>
+        <p className="mt-3 leading-7 text-muted">
+          The readings above are that same sample preset. Go back to this page&rsquo;s tool and choose Try a sample photo.
+          It loads {sampleFace.src} and the same landmarks, on the same default window, so you can read the upper,
+          middle, and lower thirds and the midface to lower face ratio again. No score.
+        </p>
+        <Link
+          className="mt-6 inline-flex items-center justify-center bg-ink px-7 py-3.5 rounded-lg font-semibold text-paper hover:opacity-90 transition"
+          href="#measure-embed"
+        >
+          Same preset, back to the tool &rarr;
+        </Link>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <p className="text-lg leading-8 text-ink">
           Facial thirds divide a face into upper, middle, and lower bands — hairline or visible forehead to brow, brow to
           the base of the nose, and nose base to chin. This test checks those bands on a still photo you upload and
           compares mid-face height to lower-face height — the midface to lower face ratio — against a thirds guide of 1.0.
@@ -107,10 +381,6 @@ export default function FacialThirdsTestPage() {
           Upload a still photo in the calculator, place the landmarks, and the ratios are computed in your browser.
         </p>
       </section>
-
-      <div className="mt-12">
-        <EmbedMeasure mode="thirds" />
-      </div>
 
       {/* Diagram: three vertical thirds on a constructed face outline */}
       <section className="mt-14" aria-hidden="false">
