@@ -2,9 +2,9 @@ import Link from "next/link";
 import { pageMeta, siteUrl } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Golden Ratio Face Templates — Free Transparent PNG & SVG",
+  title: "Golden Ratio Face PNG Templates — Free Transparent Grids",
   description:
-    "Download free golden ratio face templates as transparent PNG and SVG grids, plus how to overlay them on a photo in Canva, Figma, or Photoshop in under a minute.",
+    "Download free transparent golden ratio face PNG & SVG grids — front, side, thirds-and-fifths — and overlay one on your photo in Canva, Figma or Photoshop.",
   path: "/templates/",
 });
 
@@ -123,9 +123,9 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "WebPage",
-      name: "Golden Ratio Face Templates — Free Transparent PNG & SVG",
+      name: "Golden Ratio Face PNG Templates — Free Transparent Grids",
       description:
-        "Free transparent golden ratio face templates as PNG and SVG, with overlay instructions for Canva, Figma, and Photoshop.",
+        "Download free transparent golden ratio face PNG & SVG grids — front, side, thirds-and-fifths — and overlay one on your photo in Canva, Figma or Photoshop.",
       url: `${siteUrl}/templates/`,
       publisher: { "@type": "Organization", name: "PhiRatio", url: siteUrl },
     },
@@ -169,6 +169,9 @@ export default function TemplatesPage() {
     <main className="mx-auto max-w-[1120px] px-4 py-12 min-[900px]:px-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">Golden Ratio Face Templates</h1>
+      <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+        Hint: use the spiral section below as a transparent overlay, not as a face measurement.
+      </p>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
         Free transparent PNGs. The area around each grid is empty, so a photo can show through. Place the grid in any
         editor you already use.
@@ -307,6 +310,134 @@ export default function TemplatesPage() {
           ))}
         </dl>
       </section>
+
+      {/* 黄金螺旋叠加模板（可下载 PNG/SVG） */}
+      <section className="mt-16 max-w-3xl" aria-labelledby="黄金螺旋叠加模板（可下载 PNG/SVG）">
+        <h2 id="黄金螺旋叠加模板（可下载 PNG/SVG）" className="text-3xl text-ink">
+          Golden spiral overlay template (downloadable PNG/SVG)
+        </h2>
+        <p className="mt-3 leading-7 text-ink">
+          Download the golden ratio face png or the matching SVG and use this golden spiral overlay online in Canva,
+          Figma, or Photoshop. It is a perfect face ratio template only as a layout guide: a golden rectangle, a center
+          line, and a spiral that grows by about 1.618 each quarter-turn. The background is transparent so a photo can
+          show through. It does not score a face, and it is not a Marquardt mask.
+        </p>
+        <div className="checker mt-6 max-w-sm rounded-2xl p-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/templates/template-spiral.svg"
+            alt="Transparent golden spiral overlay template"
+            width={900}
+            height={1200}
+            className="mx-auto h-auto w-full"
+          />
+        </div>
+        <a
+          className="mt-4 block text-link underline underline-offset-4"
+          href="/templates/template-spiral-transparent.png"
+          download="template-spiral-transparent.png"
+        >
+          Download template-spiral-transparent.png
+        </a>
+        <a
+          className="mt-2 block text-link underline underline-offset-4"
+          href="/templates/template-spiral.svg"
+          download="template-spiral.svg"
+        >
+          Download template-spiral.svg
+        </a>
+        <p className="mt-2 text-xs leading-5 text-muted">
+          The PNG is a light-gray line drawing, like the other PNG grids. The SVG is the same spiral in gold and stays
+          sharp at any size. Scale either file from a corner.
+        </p>
+      </section>
+
+      {/* 把螺旋网格叠到照片的步骤 */}
+      <section className="mt-16 max-w-3xl" aria-labelledby="把螺旋网格叠到照片的步骤">
+        <h2 id="把螺旋网格叠到照片的步骤" className="text-3xl text-ink">
+          Steps to overlay the spiral grid on a photo
+        </h2>
+        <p className="mt-3 leading-7 text-muted">
+          Use the same Canva, Figma, or Photoshop controls as in How to overlay a template on a photo, above. Nothing is
+          uploaded to PhiRatio.
+        </p>
+        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7 text-ink">
+          <li>Download the transparent PNG or SVG from the section above.</li>
+          <li>Place your photo, then put the spiral file on a layer above it. Set the grid opacity to about 50%.</li>
+          <li>
+            Scale from a corner, not a side, until the outer rectangle frames the face: top edge near the forehead or
+            hairline, bottom edge near the chin, side edges near the cheeks.
+          </li>
+          <li>
+            Line the vertical center line up with the middle of the nose. Do not stretch the width or the height alone.
+            That changes the spiral.
+          </li>
+          <li>Toggle the layer to compare the photo with the curve.</li>
+        </ol>
+      </section>
+
+      {/* 螺旋网格和三分五分网格怎么配合用 */}
+      <section className="mt-16 max-w-3xl" aria-labelledby="螺旋网格和三分五分网格怎么配合用">
+        <h2 id="螺旋网格和三分五分网格怎么配合用" className="text-3xl text-ink">
+          How the spiral grid pairs with the thirds-and-fifths grid
+        </h2>
+        <p className="mt-3 leading-7 text-ink">
+          The thirds-and-fifths grid divides the height into three equal bands and the width into five equal columns.
+          The spiral grid is a golden rectangle plus a curve that grows by about 1.618 each quarter-turn. They are
+          different constructions, so their lines will not land on top of each other.
+        </p>
+        <p className="mt-3 leading-7 text-ink">
+          Put the thirds-and-fifths grid down first to place the eye, nose, and mouth bands, then stack the spiral on a
+          higher layer with the same outer frame and a similar opacity. Equal thirds and a golden cut are not the same
+          division; comparing them is the point. Neither file measures a face. For landmark ratios, use the calculator
+          on the home page.
+        </p>
+        <p className="mt-4 leading-7 text-ink">
+          <a className="text-link underline underline-offset-4" href="/templates/template-thirds-transparent.png" download="template-thirds-transparent.png">
+            Download the thirds-and-fifths PNG
+          </a>
+          {" · "}
+          <a className="text-link underline underline-offset-4" href="/templates/template-thirds.svg" download="template-thirds.svg">
+            Download the thirds-and-fifths SVG
+          </a>
+        </p>
+      </section>
+
+      {/* 常见问题 */}
+      <section className="mt-16 max-w-3xl" aria-labelledby="常见问题">
+        <h2 id="常见问题" className="text-3xl text-ink">
+          Questions about the spiral grid
+        </h2>
+        <dl className="mt-6 divide-y divide-line border-y border-line">
+          <div className="py-4">
+            <dt className="text-lg font-semibold text-ink">Does this spiral measure a face?</dt>
+            <dd className="mt-2 leading-7 text-muted">
+              No. Placing it on a photo does not produce a length, a width, or a ratio. It is a drawing overlay. The home
+              calculator reads ratios from landmarks you place.
+            </dd>
+          </div>
+          <div className="py-4">
+            <dt className="text-lg font-semibold text-ink">Are the PNG and SVG the same drawing?</dt>
+            <dd className="mt-2 leading-7 text-muted">
+              They follow the same golden-rectangle spiral. The PNG is a light-gray transparent bitmap, like the other
+              PNG grids. The SVG is the gold vector, so it stays sharp when enlarged.
+            </dd>
+          </div>
+          <div className="py-4">
+            <dt className="text-lg font-semibold text-ink">Should the spiral match the thirds lines?</dt>
+            <dd className="mt-2 leading-7 text-muted">
+              No. Thirds are equal splits. The spiral grows by the golden ratio. Stack them if you want to see that
+              difference. They are a design aid, not a beauty assessment, and they are not Marquardt templates.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <p className="mt-16 leading-7 text-ink">
+        <Link className="text-link underline underline-offset-4" href="/">
+          Back to the golden ratio face calculator
+        </Link>
+      </p>
     </main>
   );
 }

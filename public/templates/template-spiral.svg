@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" fill="none">
+  <title>Transparent golden spiral overlay template</title>
+  <g stroke="#745812" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="190" y="179.31" width="520" height="841.38"/>
+    <path d="M450 179.31 V1020.69"/>
+    <path d="M190 699.31 H710"/>
+    <path d="M388.62 699.31 V1020.69"/>
+    <path d="M190 822.07 H388.62"/>
+    <path d="M312.76 699.31 V822.07"/>
+    <path d="M312.76 775.17 H388.62"/>
+    <path d="M341.72 775.17 V822.07"/>
+    <path d="M312.76 793.11 H341.72"/>
+    <path d="M330.7 775.17 V793.11"/>
+    <path d="M190 179.31 A520 520 0 0 1 710 699.31 A321.38 321.38 0 0 1 388.62 1020.69 A198.62 198.62 0 0 1 190 822.07 A122.76 122.76 0 0 1 312.76 699.31 A75.86 75.86 0 0 1 388.62 775.17 A46.9 46.9 0 0 1 341.72 822.07 A28.96 28.96 0 0 1 312.76 793.11 A17.94 17.94 0 0 1 330.7 775.17"/>
+  </g>
+</svg>
