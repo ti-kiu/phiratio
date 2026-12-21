@@ -144,6 +144,43 @@ function thirdsTemplate() {
   return png;
 }
 
+function quarterArc(png, cx, cy, radius, a0, a1) {
+  const steps = Math.max(24, Math.ceil(radius));
+  const points = [];
+  for (let i = 0; i <= steps; i += 1) {
+    const a = a0 + ((a1 - a0) * i) / steps;
+    points.push([cx + Math.cos(a) * radius, cy + Math.sin(a) * radius]);
+  }
+  poly(png, points, ink, 2);
+}
+
+function spiralTemplate() {
+  const png = create(900, 1200);
+  const x = 190;
+  const y = 179.31;
+  const w = 520;
+  const h = 841.38;
+  rect(png, x, y, w, h, ink, 2);
+  stroke(png, 450, y, 450, y + h, ink, 2);
+  stroke(png, x, 699.31, x + w, 699.31, ink, 2);
+  stroke(png, 388.62, 699.31, 388.62, y + h, ink, 2);
+  stroke(png, x, 822.07, 388.62, 822.07, ink, 2);
+  stroke(png, 312.76, 699.31, 312.76, 822.07, ink, 2);
+  stroke(png, 312.76, 775.17, 388.62, 775.17, ink, 2);
+  stroke(png, 341.72, 775.17, 341.72, 822.07, ink, 2);
+  stroke(png, 312.76, 793.11, 341.72, 793.11, ink, 2);
+  stroke(png, 330.7, 775.17, 330.7, 793.11, ink, 2);
+  quarterArc(png, 190, 699.31, 520, -Math.PI / 2, 0);
+  quarterArc(png, 388.62, 699.31, 321.38, 0, Math.PI / 2);
+  quarterArc(png, 388.62, 822.07, 198.62, Math.PI / 2, Math.PI);
+  quarterArc(png, 312.76, 822.07, 122.76, Math.PI, Math.PI * 1.5);
+  quarterArc(png, 312.76, 775.17, 75.86, -Math.PI / 2, 0);
+  quarterArc(png, 341.72, 775.17, 46.9, 0, Math.PI / 2);
+  quarterArc(png, 341.72, 793.11, 28.96, Math.PI / 2, Math.PI);
+  quarterArc(png, 330.7, 793.11, 17.94, Math.PI, Math.PI * 1.5);
+  return png;
+}
+
 function sampleFace() {
   const width = 1000;
   const height = 1100;
@@ -263,6 +300,7 @@ const sample = sampleFace();
 await writePng(path.join(root, "public/templates/template-front-transparent.png"), frontTemplate());
 await writePng(path.join(root, "public/templates/template-side-transparent.png"), sideTemplate());
 await writePng(path.join(root, "public/templates/template-thirds-transparent.png"), thirdsTemplate());
+await writePng(path.join(root, "public/templates/template-spiral-transparent.png"), spiralTemplate());
 await writePng(path.join(root, "public/sample/sample-face.png"), sample.png);
 await writeFile(
   path.join(root, "data/sample-face.json"),
