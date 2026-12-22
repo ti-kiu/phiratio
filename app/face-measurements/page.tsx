@@ -1,5 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { MeasureApp } from "@/components/measure/MeasureApp";
+import { faceLengthGuideSections } from "@/lib/face-length-guide";
 import { pageMeta, siteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -54,15 +57,65 @@ const jsonLd = {
   ],
 };
 
+function FaceLengthGuideParagraph({ text, className }: { text: string; className: string }) {
+  const nodes: ReactNode[] = [];
+  let rest = text;
+  let key = 0;
+  while (rest.length > 0) {
+    const start = rest.indexOf("[");
+    const mid = start >= 0 ? rest.indexOf("](", start) : -1;
+    const end = mid >= 0 ? rest.indexOf(")", mid + 2) : -1;
+    if (start < 0 || mid < 0 || end < 0) {
+      nodes.push(rest);
+      break;
+    }
+    if (start > 0) nodes.push(rest.slice(0, start));
+    const label = rest.slice(start + 1, mid);
+    const href = rest.slice(mid + 2, end);
+    nodes.push(
+      <Link key={key} className="text-link underline underline-offset-4" href={href}>
+        {label}
+      </Link>,
+    );
+    key += 1;
+    rest = rest.slice(end + 1);
+  }
+  return <p className={className}>{nodes}</p>;
+}
+
 export default function FaceMeasurementsPage() {
   return (
-    <main className="mx-auto max-w-[1120px] px-4 py-12 min-[900px]:px-12">
+    <main className="mx-auto max-w-[1120px] px-4 pt-4 pb-12 min-[900px]:px-12 min-[900px]:pt-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="max-w-3xl">
-        <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">
-          Face Measurements: How to Measure Your Face Yourself
-        </h1>
+      <section>
+        <div className="max-w-3xl">
+          <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">
+            Face Measurements: How to Measure Your Face Yourself
+          </h1>
+          <p className="mt-3 text-sm leading-6 text-muted">
+            Add a straight-on, eye-level photo to measure face length.
+          </p>
+        </div>
+        <div id="site-tool-slot" data-tool-handoff="measure" className="mt-3">
+          <MeasureApp embedded />
+        </div>
+      </section>
+
+      {faceLengthGuideSections.map((section) => (
+        <section key={section.id} id={section.id} className="mt-16 max-w-3xl">
+          <h2 className="text-3xl text-ink">{section.heading}</h2>
+          {section.paragraphs.map((paragraph, index) => (
+            <FaceLengthGuideParagraph
+              key={`${section.id}-${index}`}
+              text={paragraph}
+              className={index === 0 ? "mt-3 leading-7 text-ink" : "mt-4 leading-7 text-ink"}
+            />
+          ))}
+        </section>
+      ))}
+
+      <section className="mt-16 max-w-3xl">
         <p className="mt-5 text-lg leading-8 text-ink">
           Most people guess their face measurements by eye — and the eye is exactly what gets fooled. A mirror shows a
           moving, front-lit, slightly flattered version of your face, and a selfie lens quietly reshapes it. This page
