@@ -292,7 +292,11 @@ export default function TemplatesPage() {
           <Link className="text-link underline underline-offset-4" href="/golden-ratio-face-examples/">
             golden ratio face examples
           </Link>{" "}
-          page explains what each number means.
+          page explains what each number means. To check the left-right mirror pairs on their own, use the{" "}
+          <Link className="text-link underline underline-offset-4" href="/face-symmetry-test/">
+            face symmetry test
+          </Link>
+          .
         </p>
       </section>
 

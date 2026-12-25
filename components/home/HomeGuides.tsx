@@ -73,7 +73,7 @@ export function HomeGuides() {
           The left-right rows in that table are the three mirror checks. If you want to see what each pair means before
           you run them,{" "}
           <Link href="/face-symmetry-test/" className="text-link underline underline-offset-4">
-            read how the symmetry test measures each pair
+            face symmetry test
           </Link>
           . The vertical thirds and fifths rows — including mid-face over lower-face — are covered in the{" "}
           <Link href="/facial-thirds-test/" className="text-link underline underline-offset-4">
