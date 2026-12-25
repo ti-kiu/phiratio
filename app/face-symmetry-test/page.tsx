@@ -50,6 +50,26 @@ const faqs = [
   },
 ];
 
+const symmetrySources = [
+  {
+    href: "https://pubmed.ncbi.nlm.nih.gov/2012321/",
+    label: "Peck, S., Peck, L., & Kataja, M. (1991). Skeletal asymmetry in esthetically pleasing faces.",
+    note: "The Angle Orthodontist, 61(1), 43–48. Cephalometric study of 52 well-balanced adult faces; all subjects showed measurable skeletal asymmetry.",
+  },
+  {
+    href: "https://pubmed.ncbi.nlm.nih.gov/7965306/",
+    label:
+      "Ferrario, V. F., Sforza, C., Poggio, C. E., & Tartaglia, G. (1994). Distance from symmetry: a three-dimensional evaluation of facial asymmetry.",
+    note: "Journal of Oral and Maxillofacial Surgery, 52(11), 1126–1132. Three-dimensional soft-tissue landmarks in 80 young, healthy adults; some degree of facial asymmetry was found in the individuals and in the group.",
+  },
+  {
+    href: "https://pubmed.ncbi.nlm.nih.gov/24406564/",
+    label:
+      "Taylor, H. O., Morrison, C. S., Linden, O., Phillips, B., Chang, J., Byrne, M. E., Sullivan, S. R., & Forrest, C. R. (2014). Quantitative facial asymmetry: using three-dimensional photogrammetry to measure baseline facial surface symmetry.",
+    note: "Journal of Craniofacial Surgery, 25(1), 124–128. Normative three-dimensional scans of 100 volunteers; the mean root mean square deviation between each face and its mirror image was 0.80 ± 0.24 mm.",
+  },
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -191,66 +211,6 @@ export default function FaceSymmetryTestPage() {
       </section>
 
       <section className="mt-16 max-w-3xl">
-        <h2 className="text-3xl text-ink">How much asymmetry is normal</h2>
-        <p className="mt-3 leading-7 text-muted">
-          Every face is a little asymmetrical. A perfectly symmetrical face is vanishingly rare — most people who are
-          described as having a symmetrical face still show side-to-side ratios somewhere in the 0.95 to 1.05 range on
-          typical landmark pairs. Differences inside that band are usually invisible to other people in conversation
-          or photos.
-        </p>
-        <p className="mt-4 leading-7 text-muted">
-          A useful reference point: a deviation of about 3–5% from an exact match is well within the ordinary range for
-          facial symmetry, and larger one-sided differences — for example, one mouth corner resting noticeably higher
-          than the other at rest — are still common and usually harmless. What tends to draw attention is not the
-          asymmetry itself but a strong, consistent tilt in expression or posture.
-        </p>
-        <p className="mt-4 leading-7 text-muted">
-          Keep in mind that measurements shift between photos. Head angle, lens distance, and lighting all move the
-          numbers, so judge asymmetry from a straight-on photo at eye level before concluding anything about your face.
-        </p>
-      </section>
-
-      <section className="mt-16 max-w-3xl">
-        <h2 className="text-3xl text-ink">Why faces are asymmetrical</h2>
-        <p className="mt-3 leading-7 text-muted">
-          Facial asymmetry comes from a mix of genetics and habit. The underlying bone structure of the two halves is
-          never an exact mirror, and soft tissue — muscle and fat — adds its own differences on top. Small asymmetries
-          are the default state of a human face, not a defect.
-        </p>
-        <ul className="mt-4 space-y-3 leading-7 text-ink list-disc pl-5">
-          <li><strong className="text-ink">Expression habits</strong> — smiling, squinting, or raising the brows more strongly on one side trains the muscles asymmetrically over years.</li>
-          <li><strong className="text-ink">Chewing preference</strong> — favoring one side when chewing can develop the masseter muscle more on that side.</li>
-          <li><strong className="text-ink">Sleeping position</strong> — long-term pressure on one side of the face is a commonly cited soft-tissue factor.</li>
-          <li><strong className="text-ink">Development and age</strong> — the two halves grow and age at slightly different rates, so asymmetry can increase gradually over time.</li>
-        </ul>
-        <p className="mt-4 leading-7 text-muted">
-          None of these makes a face worse. They explain why a symmetrical face in the strict sense does not exist —
-          and why small measured differences say nothing about how a face looks to others.
-        </p>
-      </section>
-
-      <section className="mt-16 max-w-3xl">
-        <h2 className="text-3xl text-ink">Can facial asymmetry be improved</h2>
-        <p className="mt-3 leading-7 text-muted">
-          Partly, and mostly in the soft tissue rather than the bone. If your asymmetry comes from habit, changing the
-          habit is the first step: notice a one-sided smile, chew on both sides, and vary your sleeping position. These
-          changes are slow and modest, but they are free and risk-free.
-        </p>
-        <p className="mt-4 leading-7 text-muted">
-          Presentation also matters more than measurement. A haircut with volume on the flatter side, a slight head
-          posture correction, and squaring up to the camera all change how symmetric a face appears in photos — often
-          more than the underlying ratios change. Facial exercises are widely promoted but the evidence that they
-          reshape bone or permanently even out muscle is weak.
-        </p>
-        <p className="mt-4 leading-7 text-muted">
-          Cosmetic and medical options exist, from non-surgical treatments to orthodontic or surgical correction of
-          structural differences. They carry cost and risk, and they are warranted for functional problems or a
-          significant difference — not for closing a 0.97 ratio to 1.0. For most people, ordinary facial asymmetry is
-          simply not something others perceive.
-        </p>
-      </section>
-
-      <section className="mt-16 max-w-3xl">
         <h2 className="text-3xl text-ink">Is my face symmetrical? How to check in one photo</h2>
         <p className="mt-3 leading-7 text-muted">
           The quickest way to check whether your face is symmetrical is one straight-on photo and a ruler across it —
@@ -276,7 +236,7 @@ export default function FaceSymmetryTestPage() {
       </section>
 
       <section className="mt-16 max-w-3xl">
-        <h2 className="text-3xl text-ink">How much left-right difference is normal</h2>
+        <h2 className="text-3xl text-ink">How much asymmetry is normal</h2>
         <p className="mt-3 leading-7 text-muted">
           More difference than most people expect. Studies that measure faces directly rather than judging photos
           find small left-right differences in essentially every face, including faces that other people describe as
@@ -299,6 +259,17 @@ export default function FaceSymmetryTestPage() {
           export the record, and compare against a second photo taken the same way rather than against a single
           reading.
         </p>
+        <h3 className="mt-8 text-xl text-ink">Sources</h3>
+        <ol className="mt-3 list-decimal space-y-2 pl-5 leading-7 text-muted">
+          {symmetrySources.map((c) => (
+            <li key={c.href}>
+              <a href={c.href} className="text-link underline underline-offset-4" rel="noopener noreferrer" target="_blank">
+                {c.label}
+              </a>{" "}
+              {c.note}
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="mt-16 max-w-3xl">
