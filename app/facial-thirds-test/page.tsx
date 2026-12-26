@@ -88,6 +88,13 @@ export default function FacialThirdsTestPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="max-w-3xl">
         <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">Facial Thirds Test</h1>
+        <p className="mt-4 text-sm leading-6 text-muted">
+          Need the grid as a file? The{" "}
+          <Link href="/templates/" className="text-link underline underline-offset-4">
+            golden ratio face template
+          </Link>{" "}
+          is a free transparent PNG or SVG you can overlay on any photo in your editor.
+        </p>
         <p className="mt-5 text-lg leading-8 text-ink">
           Facial thirds divide a face into upper, middle, and lower bands — hairline or visible forehead to brow, brow to
           the base of the nose, and nose base to chin. This test checks those bands on a still photo you upload and
