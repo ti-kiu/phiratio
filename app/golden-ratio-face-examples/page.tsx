@@ -135,9 +135,9 @@ export default function GoldenRatioFaceExamplesPage() {
       <section className="max-w-3xl">
         <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">Golden Ratio Face Examples</h1>
         <p className="mt-5 text-lg leading-8 text-ink">
-          &ldquo;Golden ratio face&rdquo; gets thrown around without anyone showing the arithmetic. Here are the 11
-          concrete ratios people actually mean — each with the measurement, the window it depends on, and where it can
-          mislead.
+          &ldquo;Golden ratio face&rdquo; gets thrown around without anyone showing the arithmetic. Here are 11
+          concrete face ratio examples people actually mean — each with the measurement, the window it depends on,
+          and where it can mislead.
         </p>
         <Link
           className="mt-8 inline-flex items-center justify-center bg-ink px-7 py-3.5 rounded-lg font-semibold text-paper hover:opacity-90 transition"
@@ -149,8 +149,8 @@ export default function GoldenRatioFaceExamplesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="sr-only">The eleven ratio examples</h2>
-        <div className="overflow-x-auto">
+        <h2 className="text-3xl text-ink">Eleven ratios with their windows</h2>
+        <div className="overflow-x-auto mt-4">
           <table className="w-full min-w-[46rem] border-collapse text-left">
             <caption className="mb-3 text-left text-muted">
               Ratios as this site computes them. These values are this site&rsquo;s design references, not a standard of
@@ -179,6 +179,50 @@ export default function GoldenRatioFaceExamplesPage() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section id="golden-ratio-face-png" className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">What the example images show</h2>
+        <p className="mt-4 leading-7 text-ink">
+          A golden ratio face PNG is a static picture: usually a front-facing face, or a constructed diagram, with a
+          proportion grid drawn on top. The lines mark the same distances this page lists — face length against width,
+          eye spacing, nose and mouth widths, and the vertical thirds — so you can see where a claimed ratio sits on
+          the drawing. It shows the grid someone fitted to that image. It is not a measurement of the person in the
+          file, and it does not recompute if you disagree with a landmark.
+        </p>
+        <p className="mt-6 leading-7 text-ink">Reading one takes three steps:</p>
+        <ol className="mt-4 space-y-3 leading-7 list-decimal pl-5 text-ink">
+          <li>
+            <strong>Find the window.</strong> Check whether length starts at the hairline or at the visible forehead.
+            The same face reads differently under those two windows, and a PNG rarely labels which one the artist used.
+          </li>
+          <li>
+            <strong>Read the lines, not the caption.</strong> A spiral or rectangle that appears to fit the outline only
+            shows that the overlay was drawn to match. Compare each span with the eleven examples above: length over
+            width, mouth over nose, and the gap between the eyes over one eye width.
+          </li>
+          <li>
+            <strong>Treat a perfect fit as drafting, not proof.</strong> Grids that circulate as PNGs were usually
+            fitted after the photo was chosen. A clean overlay means the lines were placed to agree with the picture,
+            not that the face naturally hits {PHI_TEXT}.
+          </li>
+        </ol>
+        <h3 className="mt-8 text-xl text-ink">How a PNG differs from measuring your own photo</h3>
+        <p className="mt-4 leading-7 text-muted">
+          A PNG is fixed. You cannot move its landmarks, change the window, or recompute the ratios — you only look at
+          someone else&rsquo;s drawing. Measuring your own photo in the{" "}
+          <Link className="text-link underline underline-offset-4" href="/">
+            homepage calculator
+          </Link>{" "}
+          is the opposite: you place the landmarks on a straight-on photo, and all 11 checks update from those points
+          in your browser. The picture never leaves the device, and the numbers describe your photo, not a stock
+          overlay. If you want the same landmarks by hand — hairline to chin, cheek to cheek, then the length-to-width
+          ratio — the{" "}
+          <Link className="text-link underline underline-offset-4" href="/face-measurements/">
+            face measurements guide
+          </Link>{" "}
+          walks through ruler, mirror, and photo methods before you open the tool.
+        </p>
       </section>
 
       <section className="mt-16 max-w-3xl">
@@ -212,50 +256,6 @@ export default function GoldenRatioFaceExamplesPage() {
           sketches, a{" "}
           <Link className="text-link underline underline-offset-4" href="/templates/">golden ratio face template</Link>{" "}
           in transparent PNG or SVG is free to download.
-        </p>
-      </section>
-
-      <section id="golden-ratio-face-png" className="mt-16 max-w-3xl">
-        <h2 className="text-3xl text-ink">Golden ratio face PNG: what the example images show</h2>
-        <p className="mt-4 leading-7 text-ink">
-          A golden ratio face PNG is a static picture: usually a front-facing face, or a constructed diagram, with a
-          proportion grid drawn on top. The lines mark the same distances this page lists — face length against width,
-          eye spacing, nose and mouth widths, and the vertical thirds — so you can see where a claimed ratio sits on
-          the drawing. It shows the grid someone fitted to that image. It is not a measurement of the person in the
-          file, and it does not recompute if you disagree with a landmark.
-        </p>
-        <h3 className="mt-8 text-xl text-ink">How to read a golden ratio face PNG</h3>
-        <ul className="mt-4 space-y-3 leading-7 list-disc pl-5 text-ink">
-          <li>
-            <strong>Find the window.</strong> Check whether length starts at the hairline or at the visible forehead.
-            The same face reads differently under those two windows, and a PNG rarely labels which one the artist used.
-          </li>
-          <li>
-            <strong>Read the lines, not the caption.</strong> A spiral or rectangle that appears to fit the outline only
-            shows that the overlay was drawn to match. Compare each span with the eleven examples above: length over
-            width, mouth over nose, and the gap between the eyes over one eye width.
-          </li>
-          <li>
-            <strong>Treat a perfect fit as drafting, not proof.</strong> Grids that circulate as PNGs were usually
-            fitted after the photo was chosen. A clean overlay means the lines were placed to agree with the picture,
-            not that the face naturally hits {PHI_TEXT}.
-          </li>
-        </ul>
-        <h3 className="mt-8 text-xl text-ink">How a PNG differs from measuring your own photo</h3>
-        <p className="mt-4 leading-7 text-muted">
-          A PNG is fixed. You cannot move its landmarks, change the window, or recompute the ratios — you only look at
-          someone else&rsquo;s drawing. Measuring your own photo in the{" "}
-          <Link className="text-link underline underline-offset-4" href="/">
-            homepage calculator
-          </Link>{" "}
-          is the opposite: you place the landmarks on a straight-on photo, and all 11 checks update from those points
-          in your browser. The picture never leaves the device, and the numbers describe your photo, not a stock
-          overlay. If you want the same landmarks by hand — hairline to chin, cheek to cheek, then the length-to-width
-          ratio — the{" "}
-          <Link className="text-link underline underline-offset-4" href="/face-measurements/">
-            face measurements guide
-          </Link>{" "}
-          walks through ruler, mirror, and photo methods before you open the tool.
         </p>
       </section>
 
