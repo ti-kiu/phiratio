@@ -16,27 +16,6 @@ export const metadata = pageMeta({
   path: "/facial-thirds-test/",
 });
 
-const checks = [
-  {
-    name: "Mid-face height / lower-face height",
-    ratio: "1.0",
-    label: "Thirds guide",
-    text: "Mid-face is brow line to the base of the nose (subnasale). Lower face is subnasale to the chin tip (menton). After the frame is leveled so the eye line is horizontal, the ratio compares those two bands. A value of 1.0 means they match in height.",
-  },
-  {
-    name: "Thirds and fifths overlay",
-    ratio: "grid",
-    label: "Visual guide",
-    text: "A drawing overlay that divides the selected face window into equal vertical thirds and horizontal fifths. It is not a golden-ratio row and has no φ or derived visible-window number of its own — it shows where the bands sit on the photo.",
-  },
-  {
-    name: "Companion fifths checks",
-    ratio: "fifths",
-    label: "Fifths guide",
-    text: "In the same Thirds and fifths group: inter-eye distance / eye width (1.0), face width / five-eye width (1.0), and outer-eye width / face width (exact 3/5). They describe width columns, not the vertical thirds.",
-  },
-];
-
 const faqs = [
   {
     q: "What are facial thirds?",
@@ -162,39 +141,16 @@ export default function FacialThirdsTestPage() {
       </section>
 
       <section className="mt-16">
-        <h2 className="text-3xl text-ink">What facial thirds are</h2>
+        <h2 className="text-3xl text-ink">The three bands this test measures</h2>
         <p className="mt-3 max-w-3xl leading-7 text-muted">
-          Classic facial thirds are three stacked bands of roughly equal height. The upper third runs from the hairline
-          (or the visible forehead top in a photo) down to the brow line. The middle third runs from the brow line to
-          the base of the nose. The lower third runs from the nose base to the chin tip. Drawing grids often treat
-          those three bands as equal; real faces usually sit close to that idea without matching it exactly.
+          Facial thirds stack three bands down the face: the top band from the hairline — or the visible forehead top
+          in a photo — to the brow line, the middle band from the brow line to the base of the nose, and the bottom
+          band from the nose base to the chin tip. Drawing grids draw them the same height; a real face usually comes
+          close without landing exactly there, and that gap is what this page is built to read.
         </p>
         <p className="mt-4 max-w-3xl leading-7 text-muted">
-          Use a straight-on still at eye level. A turned or tilted head shortens one band and stretches another, so the
-          ratio can look off even when the face itself is balanced.
-        </p>
-      </section>
-
-      <section className="mt-16">
-        <h2 className="text-3xl text-ink">How this facial thirds test measures a photo</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-muted">
-          The calculator does not invent a beauty score. It computes the locked mid-face / lower-face ratio, offers the
-          thirds-and-fifths overlay, and keeps related fifths checks in the same results table.
-        </p>
-        <ul className="mt-6 divide-y divide-line border-y border-line">
-          {checks.map((c) => (
-            <li key={c.name} className="py-4 flex gap-5 items-baseline">
-              <span className="tabular-nums text-2xl text-ink font-semibold shrink-0 w-20">{c.ratio}</span>
-              <div>
-                <h3 className="font-semibold text-ink">{c.name}</h3>
-                <p className="mt-0.5 text-xs uppercase tracking-wider text-muted">{c.label}</p>
-                <p className="mt-1 text-sm leading-6 text-muted">{c.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-sm text-muted">
-          These values are this site&rsquo;s design references, not a standard of appearance.
+          Only a straight-on still at eye level gives a fair reading. A turned or tilted head shortens one band and
+          stretches another, so the ratios can look off even when the face itself is balanced.
         </p>
       </section>
 
@@ -203,11 +159,28 @@ export default function FacialThirdsTestPage() {
         <ol className="mt-4 space-y-3 leading-7 text-ink list-decimal pl-5">
           <li>Open the free calculator on the homepage and upload a straight-on still photo (not a live camera feed).</li>
           <li>Confirm the landmarks: hairline or visible forehead, brows, eye corners, nose base, mouth, and chin.</li>
-          <li>Read Mid-face height / lower-face height in the Thirds and fifths group — the thirds guide is 1.0.</li>
-          <li>Toggle the thirds-and-fifths overlay to see the equal-height bands drawn on the photo.</li>
+          <li>
+            Let the frame level so the eye line is horizontal, then read the midface to lower face ratio: mid-face
+            runs from the brow line to the base of the nose (subnasale), lower face runs from subnasale to the chin
+            tip (menton), and a value of 1.0 means the two bands match in height. It is one locked geometric reading —
+            the calculator does not invent a beauty score.
+          </li>
+          <li>
+            Toggle the thirds-and-fifths overlay to see the bands drawn on the photo. It divides the face window into
+            equal vertical thirds and horizontal fifths; it carries no φ or derived number of its own and simply shows
+            where each band sits on the picture.
+          </li>
+          <li>
+            Read the companion fifths checks in the same results group: inter-eye distance over eye width (1.0), face
+            width over five-eye width (1.0), and outer-eye width over face width (exactly 3/5). These describe the
+            width columns, not the vertical thirds.
+          </li>
         </ol>
-        <p className="mt-4 leading-7 text-muted">
-          Prefer a neutral expression and a level camera. If you only need transparent grids for another editor, the{" "}
+        <h3 className="mt-8 text-xl text-ink">Export the thirds record</h3>
+        <p className="mt-3 leading-7 text-muted">
+          When the reading is done, export the thirds record from the results panel so the ratios and the marked-up
+          preview are saved together and a photo taken another day stays comparable. If you only need transparent
+          grids for another editor, the{" "}
           <Link href="/templates/" className="text-link underline underline-offset-4">
             free thirds-and-fifths templates
           </Link>{" "}
