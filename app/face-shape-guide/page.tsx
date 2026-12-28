@@ -6,7 +6,7 @@ import { pageMeta, siteUrl } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Face Shape Guide — Square, Oval, Diamond & How to Tell",
   description:
-    "Face shape guide for how to tell face shape. Read face length, cheek width, forehead width, and jaw width from existing landmarks, then match a square oval diamond round heart face on this page.",
+    "How to tell your face shape from one photo: measure face length and the three widths, then match the result to the square, oval, diamond, round, heart, oblong, or triangle profile that fits.",
   path: "/face-shape-guide/",
 });
 
@@ -146,7 +146,7 @@ const jsonLd = {
       "@type": "WebPage",
       name: "Face Shape Guide — Square, Oval, Diamond & How to Tell",
       description:
-        "Read face length, cheek width, forehead width, and jaw width from existing landmarks, then match one of seven face shapes on this page.",
+        "How to tell your face shape from one photo: read face length, cheek width, forehead width, and jaw width from the placed landmarks, then match one of seven face shapes on this page.",
       url: `${siteUrl}/face-shape-guide/`,
       publisher: { "@type": "Organization", name: "PhiRatio", url: siteUrl },
     },
@@ -170,8 +170,8 @@ export default function FaceShapeGuidePage() {
         <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">Face Shape Guide</h1>
         <p className="mt-5 text-lg leading-8 text-ink">
           This face shape guide is how to tell face shape from landmarks the site tool already places. Read face
-          length, cheek width, forehead width, and jaw width, then match a square oval diamond round heart face — or
-          oblong or triangle — on this page.
+          length, cheek width, forehead width, and jaw width, then match one of the seven shapes — square, oval,
+          diamond, round, heart, oblong, or triangle — on this page.
         </p>
         <p className="mt-4 leading-7 text-muted">
           Square, oval, diamond, round, and heart faces are the shapes people mix up by eye. Which width is largest,
@@ -194,15 +194,6 @@ export default function FaceShapeGuidePage() {
         <div id="site-tool-slot" data-tool-handoff="measure" className="mt-6">
           <EmbedMeasure
             mode="shape"
-            sections={{
-              "upload-landmarks": (
-                <p className="leading-7 text-ink">
-                  This slot is the site measure tool itself, on this page. Upload one photo, place its existing
-                  landmarks, and the four widths read out below the photo from those same points. No second tool and no
-                  upload anywhere else.
-                </p>
-              ),
-            }}
           />
         </div>
         <ol className="mt-5 space-y-3 leading-7 list-decimal pl-5 text-ink">
@@ -299,8 +290,8 @@ export default function FaceShapeGuidePage() {
         <h2 className="text-3xl text-ink">Read the shape here, do not leave for a score</h2>
         <p className="mt-3 max-w-3xl leading-7 text-muted">
           Match the seven face shapes on this page from the four widths you already read. Oval, square, diamond, round,
-          oblong, heart, and triangle are the whole set. A square oval diamond round heart face is named here by those
-          widths, not by leaving for an attractiveness score.
+          oblong, heart, and triangle are the whole set. Your shape is named here by those widths, not by leaving for
+          an attractiveness score.
         </p>
         <h3 className="mt-8 text-2xl text-ink">The seven face shapes</h3>
         <div className="mt-6 space-y-10">
