@@ -16,24 +16,21 @@ export const metadata = pageMeta({
   path: "/facial-thirds-test/",
 });
 
-const checks = [
+const fifthsChecks = [
   {
-    name: "Mid-face height / lower-face height",
-    ratio: "1.0",
-    label: "Thirds guide",
-    text: "Mid-face is brow line to the base of the nose (subnasale). Lower face is subnasale to the chin tip (menton). After the frame is leveled so the eye line is horizontal, the ratio compares those two bands. A value of 1.0 means they match in height.",
+    name: "Inter-eye distance / eye width",
+    guide: "1.0",
+    text: "The gap between the inner corners compared to one eye's width. The five-eye drawing convention treats these as equal, so the guide is 1.0.",
   },
   {
-    name: "Thirds and fifths overlay",
-    ratio: "grid",
-    label: "Visual guide",
-    text: "A drawing overlay that divides the selected face window into equal vertical thirds and horizontal fifths. It is not a golden-ratio row and has no φ or derived visible-window number of its own — it shows where the bands sit on the photo.",
+    name: "Face width / five-eye width",
+    guide: "1.0",
+    text: "The full face width divided by five times one eye width. In the same convention the face should span five eye widths, so the guide is again 1.0.",
   },
   {
-    name: "Companion fifths checks",
-    ratio: "fifths",
-    label: "Fifths guide",
-    text: "In the same Thirds and fifths group: inter-eye distance / eye width (1.0), face width / five-eye width (1.0), and outer-eye width / face width (exact 3/5). They describe width columns, not the vertical thirds.",
+    name: "Outer-eye width / face width",
+    guide: "0.60",
+    text: "From the outer corner of one eye to the outer corner of the other, over the full face width. The five-eye construction fixes this at three fifths, an exact 3/5, so the guide shows 0.60 rather than a rounded rule of thumb.",
   },
 ];
 
@@ -56,7 +53,7 @@ const faqs = [
   },
   {
     q: "How do I run the facial thirds test for free?",
-    a: "Open the golden ratio face calculator on this site, upload a straight-on still photo, place the landmarks, then read the Mid-face height / lower-face height row and toggle the thirds-and-fifths overlay. No signup. The photo stays on your device.",
+    a: "Use the facial thirds calculator at the top of this page: upload a straight-on still photo, place the landmarks, then read the Mid-face height / lower-face height row and toggle the thirds-and-fifths overlay. No signup. The photo stays on your device.",
   },
 ];
 
@@ -86,8 +83,13 @@ export default function FacialThirdsTestPage() {
   return (
     <main className="mx-auto max-w-[1120px] px-4 py-12 min-[900px]:px-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      {/* Section 1: tool and direct answer */}
       <section className="max-w-3xl">
         <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">Facial Thirds Test</h1>
+        <p className="mt-4 text-base leading-7 text-muted">
+          Upload a straight-on photo, place the landmarks, and the thirds math runs entirely in your browser.
+        </p>
         <p className="mt-5 text-lg leading-8 text-ink">
           Facial thirds divide a face into upper, middle, and lower bands — hairline or visible forehead to brow, brow to
           the base of the nose, and nose base to chin. This test checks those bands on a still photo you upload and
@@ -97,15 +99,17 @@ export default function FacialThirdsTestPage() {
           The work happens in your browser. The photo never leaves your device, and there is no signup. This is a photo
           test, not a live camera feed — you place landmarks on one straight-on still, then read the ratios and overlay.
         </p>
+        <p className="mt-4 leading-7 text-muted">
+          This facial thirds calculator measures thirds in your browser: upload a photo, place the feature points, and
+          read the upper, middle, and lower thirds shares, the midface to lower face ratio, and the thirds and fifths
+          overlay drawn on the same photo.
+        </p>
         <Link
           className="mt-8 inline-flex items-center justify-center bg-ink px-7 py-3.5 rounded-lg font-semibold text-paper hover:opacity-90 transition"
           href="#measure-embed"
         >
           Run the free facial thirds test &rarr;
         </Link>
-        <p className="mt-3 text-sm text-muted">
-          Upload a still photo in the calculator, place the landmarks, and the ratios are computed in your browser.
-        </p>
       </section>
 
       <div className="mt-12">
@@ -161,33 +165,102 @@ export default function FacialThirdsTestPage() {
         </p>
       </section>
 
+      {/* Section 2: what the three bands cover — said once */}
       <section className="mt-16">
-        <h2 className="text-3xl text-ink">What facial thirds are</h2>
+        <h2 className="text-3xl text-ink">What the three bands cover</h2>
         <p className="mt-3 max-w-3xl leading-7 text-muted">
-          Classic facial thirds are three stacked bands of roughly equal height. The upper third runs from the hairline
-          (or the visible forehead top in a photo) down to the brow line. The middle third runs from the brow line to
-          the base of the nose. The lower third runs from the nose base to the chin tip. Drawing grids often treat
-          those three bands as equal; real faces usually sit close to that idea without matching it exactly.
+          Classic facial thirds are three stacked bands of roughly equal height, and this page states that idea once and
+          keeps it in one place. The upper third runs from the hairline — or the visible forehead top in a photo where
+          the hairline is hidden — down to the brow line. The middle third runs from the brow line to the base of the
+          nose. The lower third runs from the nose base to the chin tip. Drawing grids often treat those three bands as
+          equal; real faces usually sit close to that idea without matching it exactly, which is why the tool reports a
+          number instead of a verdict.
         </p>
         <p className="mt-4 max-w-3xl leading-7 text-muted">
-          Use a straight-on still at eye level. A turned or tilted head shortens one band and stretches another, so the
-          ratio can look off even when the face itself is balanced.
+          Use a straight-on still taken at eye level. A turned or tilted head shortens one band and stretches another, so
+          the ratio can look off even when the face itself is balanced. The tool levels head tilt automatically, but it
+          cannot undo a turned head, and a wide-angle selfie enlarges the middle of the face. Hair pulled back from the
+          forehead, a neutral expression, and soft front light all make the landmark lines easier to place, which is what
+          the numbers depend on.
         </p>
       </section>
 
+      {/* Section 3: the midface to lower face ratio — one section */}
       <section className="mt-16">
-        <h2 className="text-3xl text-ink">How this facial thirds test measures a photo</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-muted">
-          The calculator does not invent a beauty score. It computes the locked mid-face / lower-face ratio, offers the
-          thirds-and-fifths overlay, and keeps related fifths checks in the same results table.
+        <h2 className="text-3xl text-ink">The midface to lower face ratio</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-muted">
+          The midface to lower face ratio is the numeric check behind the thirds idea. Mid-face height runs from the brow
+          line to the base of the nose (the landmark called subnasale). Lower-face height runs from the subnasale to the
+          chin tip (menton). Dividing the first by the second gives a unitless number, and the thirds guide for that
+          number is {MID_FACE_GUIDE}: bands of equal height. The result carries no unit — the millimeters or pixels cancel
+          out — as long as both distances are measured in the same unit on a level photo.
+        </p>
+        <h3 className="mt-6 text-xl text-ink">Primary source and formula</h3>
+        <p className="mt-3 max-w-3xl leading-7 text-muted">
+          The reference comes from this site&rsquo;s locked measurement catalog (data/measurements.v1.json), row
+          &ldquo;mid-face over lower face&rdquo;, independent reference {MID_FACE_GUIDE}, labeled &ldquo;Thirds
+          guide&rdquo;. The 1.0 encodes the classical equal-thirds drawing convention, not a medical standard and not a
+          golden-ratio row. The formula is ratio = mid-face height ÷ lower-face height, and the table reports the
+          difference from the guide rounded to two decimals.
+        </p>
+        <h3 className="mt-6 text-xl text-ink">A worked example</h3>
+        <p className="mt-3 max-w-3xl leading-7 text-muted">
+          The example separates what you supply from what the catalog already contains.
+        </p>
+        <ul className="mt-4 max-w-3xl list-disc pl-5 leading-7 text-muted">
+          <li>
+            Required inputs, measured on your photo: brow line to nose base = 61.0 mm; nose base to chin tip = 62.0 mm.
+          </li>
+          <li>
+            Decoded values, read from the catalog rather than the photo: thirds guide {MID_FACE_GUIDE} (unitless);
+            formula mid-face ÷ lower-face; difference rule result − guide at two decimals.
+          </li>
+        </ul>
+        <p className="mt-4 max-w-3xl leading-7 text-muted">
+          Divide: 61.0 ÷ 62.0 = 0.98387…, shown as 0.98. The difference from the guide is 0.98 − 1.00 = −0.02, so the
+          mid-face band reads slightly shorter than the lower band. Independent check: 0.98387 × 62.0 mm = 61.0 mm,
+          which matches the input, so the division is right. Reversing the two inputs would give 62.0 ÷ 61.0 = 1.02 —
+          the order matters, and the tool fixes the order in the row definition.
+        </p>
+        <p className="mt-4 max-w-3xl leading-7 text-muted">
+          One missing input means no result. If the chin is out of frame, the brow is covered by hair, or a landmark
+          cannot be placed, the lower-face distance is unknown and the tool shows &ldquo;not measurable&rdquo; instead of
+          inventing a number. No partial ratio, no fallback figure: the row simply stays empty until both distances
+          exist.
+        </p>
+      </section>
+
+      {/* Section 4: the thirds and fifths overlay — one section */}
+      <section className="mt-16">
+        <h2 className="text-3xl text-ink">The thirds and fifths overlay</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-muted">
+          The thirds and fifths overlay is the visual half of the test, and this page describes it once, in one place.
+          Toggling it draws three equal height bands across the selected face window and five equal width columns across
+          it, directly on your photo, so you can see where the brow, nose base, and chin sit relative to the guide lines
+          instead of trusting the table alone.
+        </p>
+        <p className="mt-4 max-w-3xl leading-7 text-muted">
+          The overlay is not a golden-ratio row. It carries no φ and no derived visible-window number of its own — the
+          bands are plain equal divisions of the window you selected, drawn from the same landmarks as the ratio table.
+          That makes it a drawing and layout aid: the thirds bands sit behind the ratio row you just read, and the fifths
+          columns back the companion checks below. If the window runs from the visible forehead rather than the
+          hairline, the overlay divides exactly that span, so it stays honest about what it covers.
+        </p>
+      </section>
+
+      {/* Section 5: companion fifths checks */}
+      <section className="mt-16">
+        <h2 className="text-3xl text-ink">Companion fifths checks</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-muted">
+          In the same Thirds and fifths group of the results table, three width checks sit beside the vertical thirds.
+          They describe width columns, not the vertical bands, so they answer a different question about the same photo.
         </p>
         <ul className="mt-6 divide-y divide-line border-y border-line">
-          {checks.map((c) => (
+          {fifthsChecks.map((c) => (
             <li key={c.name} className="py-4 flex gap-5 items-baseline">
-              <span className="tabular-nums text-2xl text-ink font-semibold shrink-0 w-20">{c.ratio}</span>
+              <span className="tabular-nums text-2xl text-ink font-semibold shrink-0 w-20">{c.guide}</span>
               <div>
-                <h3 className="font-semibold text-ink">{c.name}</h3>
-                <p className="mt-0.5 text-xs uppercase tracking-wider text-muted">{c.label}</p>
+                <p className="font-semibold text-ink">{c.name}</p>
                 <p className="mt-1 text-sm leading-6 text-muted">{c.text}</p>
               </div>
             </li>
@@ -198,10 +271,11 @@ export default function FacialThirdsTestPage() {
         </p>
       </section>
 
+      {/* Section 6: how to run the test */}
       <section className="mt-16 max-w-3xl">
         <h2 className="text-3xl text-ink">How to run the test</h2>
         <ol className="mt-4 space-y-3 leading-7 text-ink list-decimal pl-5">
-          <li>Open the free calculator on the homepage and upload a straight-on still photo (not a live camera feed).</li>
+          <li>Open the free calculator at the top of this page and upload a straight-on still photo (not a live camera feed).</li>
           <li>Confirm the landmarks: hairline or visible forehead, brows, eye corners, nose base, mouth, and chin.</li>
           <li>Read Mid-face height / lower-face height in the Thirds and fifths group — the thirds guide is 1.0.</li>
           <li>Toggle the thirds-and-fifths overlay to see the equal-height bands drawn on the photo.</li>
@@ -215,6 +289,23 @@ export default function FacialThirdsTestPage() {
         </p>
       </section>
 
+      {/* Section 7: keeping a copy of your numbers — reworded against the homepage */}
+      <section className="mt-16 max-w-3xl">
+        <h2 className="text-3xl text-ink">Keeping a copy of your numbers</h2>
+        <p className="mt-3 leading-7 text-muted">
+          Every ratio, the landmark drawing, and the thirds-and-fifths overlay stay free to read on screen, in the
+          browser, for as long as the photo is open. Nothing about reading the results on this page requires payment or
+          an account.
+        </p>
+        <p className="mt-4 leading-7 text-muted">
+          When you want the session to outlive the tab, the calculator can save the marked-up photo as a high-resolution
+          image together with a one-page PDF summary of the full table — the same rows you saw on screen, with the
+          landmark drawing attached. That saved file is an optional one-time unlock inside the tool; the on-screen test
+          itself never asks for it.
+        </p>
+      </section>
+
+      {/* Section 8: questions */}
       <section className="mt-16">
         <h2 className="text-3xl text-ink">Questions</h2>
         <dl className="mt-6 divide-y divide-line border-y border-line max-w-3xl">
