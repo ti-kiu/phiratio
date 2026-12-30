@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { EmbedMeasure } from "@/components/measure/EmbedMeasure";
 import { pageMeta, siteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "Face Shape Guide — Square, Oval, Diamond & How to Tell",
   description:
-    "How to tell your face shape from one photo: measure face length and the three widths, then match the result to the square, oval, diamond, round, heart, oblong, or triangle profile that fits.",
+    "How to tell your face shape from one photo: compare the four widths and the length-to-width ratio, then match the square, oval, diamond, round, heart, oblong, or triangle profile that fits.",
   path: "/face-shape-guide/",
 });
 
@@ -32,7 +33,7 @@ const shapes: Shape[] = [
     widest: "Cheekbones",
     jaw: "Soft, rounded",
     notes:
-      "The most common reference shape in grooming and eyewear guides — most other shapes are described by how they differ from this one. If your length-to-width ratio reads high and your angles are soft, you are likely here.",
+      "The most common reference shape in grooming and eyewear guides — most other shapes are described by how they differ from this one. If your length-to-width ratio reads high and your angles are soft, you are likely here. Oval is also the generous category: faces that only slightly miss another shape's test often land back here, which is why strict measurement moves some self-reported ovals into oblong or heart territory.",
   },
   {
     id: "square",
@@ -45,7 +46,7 @@ const shapes: Shape[] = [
     widest: "Even — forehead to jaw",
     jaw: "Angular, wide",
     notes:
-      "The giveaway versus oval is the combination of short length and hard corners: measure the jaw angle against the hairline-to-chin line in a straight-on photo and the width will not taper. Round faces also measure close to even, but without the corner.",
+      "The giveaway versus oval is the combination of short length and hard corners: measure the jaw angle against the hairline-to-chin line in a straight-on photo and the width will not taper. Round faces also measure close to even, but without the corner — if all three widths tie and the jaw corner is visibly sharp, you are square, not round.",
   },
   {
     id: "diamond",
@@ -58,7 +59,7 @@ const shapes: Shape[] = [
     widest: "High cheekbones",
     jaw: "Narrow, tapering to a point",
     notes:
-      "The rarest shape in most surveys and the one most often confused with oval. The test: compare forehead width to cheekbone width. Oval keeps a gentle taper top to bottom; diamond has a distinct pinch at the temples with wide, high cheekbones.",
+      "The rarest shape in most surveys and the one most often confused with oval. The test: compare forehead width to cheekbone width. Oval keeps a gentle taper top to bottom; diamond has a distinct pinch at the temples with wide, high cheekbones. The pointed chin plus that temple pinch is what separates diamond from every tapering neighbor.",
   },
   {
     id: "round",
@@ -71,7 +72,7 @@ const shapes: Shape[] = [
     widest: "Cheekbones",
     jaw: "Curved, no corner",
     notes:
-      "Square and round measure almost identically on length-versus-width. The separator is angularity: look at the back corners of the jaw in a straight-on photo. Full cheeks and a shorter chin reinforce the read.",
+      "Square and round measure almost identically on length-versus-width. The separator is angularity: look at the back corners of the jaw in a straight-on photo. Full cheeks and a shorter chin reinforce the read. Because soft tissue can add the fullness, a weight change can push a measured oval into round-adjacent territory without the bone proportions moving at all.",
   },
   {
     id: "oblong",
@@ -85,7 +86,7 @@ const shapes: Shape[] = [
     widest: "Even — straight sides",
     jaw: "Can be angular or soft, but never wide",
     notes:
-      "Think square stretched vertically: even widths all the way down, but a long window. Hairline and chin position matter here — a high hairline can make any face read oblong in a photo, so measure from the actual hairline, not the visible forehead.",
+      "Think square stretched vertically: even widths all the way down, but a long window. Hairline and chin position matter here — a high hairline can make any face read oblong in a photo, so read the length from the window your measurement method actually chose, and stay consistent when you re-check.",
   },
   {
     id: "heart",
@@ -99,7 +100,7 @@ const shapes: Shape[] = [
     widest: "Forehead / temples",
     jaw: "Narrow, pointed chin",
     notes:
-      "The mirror image of a triangle face: widest at the top. Diamond is the confusable cousin — diamond also has a narrow forehead and pointed chin, so check the cheekbones: heart peaks at the temples, diamond peaks lower at the cheekbone arch.",
+      "The mirror image of a triangle face: widest at the top. Diamond is the confusable cousin — diamond also has a narrow forehead and pointed chin, so check the cheekbones: heart peaks at the temples, diamond peaks lower at the cheekbone arch. A widow's peak hairline is a supporting sign, not a test on its own.",
   },
   {
     id: "triangle",
@@ -112,18 +113,39 @@ const shapes: Shape[] = [
     widest: "Jaw",
     jaw: "Broad, full",
     notes:
-      "Least frequently reported shape. The forehead-to-jaw widening is the whole test — a square face is even from forehead to jaw, so if your jaw measures wider than your temples you are outside square.",
+      "Least frequently reported shape. The forehead-to-jaw widening is the whole test — a square face is even from forehead to jaw, so if your jaw measures wider than your temples you are outside square. The broad chin is the second confirming sign; a wide jaw with a pointed chin usually means the read belongs to another row of the table below.",
   },
 ];
 
-const faqs = [
+const faqs: { q: string; a: ReactNode }[] = [
   {
     q: "What is my face shape?",
-    a: "Take four measurements in a straight-on photo: face length (hairline to chin), cheekbone width, forehead width (temple to temple), and jaw width (ear to chin tip). Your shape is decided by which of those is largest and how angular your jaw corner is. The guide above maps every combination to one of the seven standard shapes.",
+    a: (
+      <>
+        Your shape is decided by which of your four spans is largest — face length, cheek width, forehead width, or
+        jaw width — and by whether the jaw corner is an angle or a curve. Take the numbers once: the{" "}
+        <Link href="/face-measurements/" className="text-link underline underline-offset-4">
+          face measurement guide
+        </Link>{" "}
+        walks through each one step by step. Then match the combination against the seven shapes on this page — every
+        realistic combination maps to exactly one of them.
+      </>
+    ),
   },
   {
     q: "How do I find my face shape in one photo?",
-    a: "Face the camera squarely at eye level, hair pulled back, neutral expression. One straight-on photo gives all four measurements: length runs down the midline from hairline to chin tip, and the three widths run across the forehead, cheekbone, and jaw lines. A turned head or wide-angle selfie distorts the widths, which is the most common reason people misclassify themselves.",
+    a: (
+      <>
+        Face the camera squarely at eye level, hair pulled back, neutral expression. Upload that photo to the tool
+        above, place the landmarks it asks for, and compare the four spans it reads off the same points. A turned head
+        or a wide-angle selfie distorts the widths, which is the most common reason people misclassify themselves. If
+        you would rather take the numbers by hand, the{" "}
+        <Link href="/face-measurements/" className="text-link underline underline-offset-4">
+          photo-assisted measurement method
+        </Link>{" "}
+        covers the landmarks and the arithmetic.
+      </>
+    ),
   },
   {
     q: "What is the difference between a square face and a round face?",
@@ -146,7 +168,7 @@ const jsonLd = {
       "@type": "WebPage",
       name: "Face Shape Guide — Square, Oval, Diamond & How to Tell",
       description:
-        "How to tell your face shape from one photo: read face length, cheek width, forehead width, and jaw width from the placed landmarks, then match one of seven face shapes on this page.",
+        "How to tell your face shape from one photo: compare the four widths and the length-to-width ratio, then match one of seven face shapes on this page.",
       url: `${siteUrl}/face-shape-guide/`,
       publisher: { "@type": "Organization", name: "PhiRatio", url: siteUrl },
     },
@@ -155,7 +177,10 @@ const jsonLd = {
       mainEntity: faqs.map((f) => ({
         "@type": "Question",
         name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: typeof f.a === "string" ? f.a : "See the face shape guide for the full answer with links to the measurement steps.",
+        },
       })),
     },
   ],
@@ -169,90 +194,89 @@ export default function FaceShapeGuidePage() {
       <section className="max-w-3xl">
         <h1 className="text-[clamp(2.6rem,5vw,3.8rem)] leading-none text-ink">Face Shape Guide</h1>
         <p className="mt-5 text-lg leading-8 text-ink">
-          This face shape guide is how to tell face shape from landmarks the site tool already places. Read face
-          length, cheek width, forehead width, and jaw width, then match one of the seven shapes — square, oval,
-          diamond, round, heart, oblong, or triangle — on this page.
+          This face shape guide is how to tell face shape from the four spans the site tool already reads off your
+          photo. Compare face length, cheek width, forehead width, and jaw width, then match one of the seven shapes —
+          square, oval, diamond, round, heart, oblong, or triangle — on this page.
         </p>
         <p className="mt-4 leading-7 text-muted">
-          Square, oval, diamond, round, and heart faces are the shapes people mix up by eye. Which width is largest,
-          and whether the jaw corner is an angle or a curve, decides the match. The match stays here. This page does
-          not score attractiveness and does not add a second calculator.
+          The measuring itself lives on the measurement page; this page only names the shape. Every width comparison
+          below is a judgment you can make from numbers the embedded tool produces right here, so the match never
+          turns into a second calculator and never scores attractiveness.
         </p>
       </section>
 
       <section className="mt-16 max-w-3xl" id="upload-four-widths">
-        <h2 className="text-3xl text-ink">Upload and read the four widths first</h2>
+        <h2 className="text-3xl text-ink">Upload a photo and place the landmarks</h2>
         <p className="mt-3 leading-7 text-muted">
-          Upload one straight-on, eye-level photo in the site measure tool below and place the existing landmarks. Read
-          the four widths from those points before you name a shape — the tool runs on this page, and the shape match
-          stays on it. If you would rather take the numbers yourself first,{" "}
+          Upload one straight-on, eye-level photo in the site measure tool below and place the landmarks it asks for.
+          The tool runs on this page, and the shape match stays on it — the four spans you need for every comparison
+          below come off those same points. If you want to understand each landmark and take the numbers by hand
+          first, the{" "}
           <Link href="/face-measurements/" className="text-link underline underline-offset-4">
-            measure your own face length and width step by step
+            step-by-step face measurement guide
           </Link>{" "}
-          before you upload.
+          covers all of it.
         </p>
         <div id="site-tool-slot" data-tool-handoff="measure" className="mt-6">
           <EmbedMeasure
             mode="shape"
           />
         </div>
-        <ol className="mt-5 space-y-3 leading-7 list-decimal pl-5 text-ink">
-          <li>
-            <strong>Face length</strong> — down the midline from the hairline to the tip of the chin.
-          </li>
-          <li>
-            <strong>Cheek width</strong> — the widest point of the mid-face, usually just under the outer corners of
-            the eyes. The tool&rsquo;s face-width landmarks are this span.
-          </li>
-          <li>
-            <strong>Forehead width</strong> — temple to temple across the widest part of the forehead.
-          </li>
-          <li>
-            <strong>Jaw width</strong> — corner to corner, the widest point of the{" "}
-            <Link href="/facial-thirds-test/" className="text-link underline underline-offset-4">
-              lower third
-            </Link>
-            .
-          </li>
-        </ol>
         <p className="mt-5 leading-7 text-muted">
-          Then one visual check: is the back corner of the jaw an angle (square) or a curve (everything else)? Four
-          numbers plus that one answer cover all seven shapes. If one side of the face looks clearly different from the
-          other,{" "}
+          Then one visual check: is the back corner of the jaw an angle (square) or a curve (everything else)? The
+          four spans plus that one answer cover all seven shapes. If one side of the face looks clearly different from
+          the other,{" "}
           <Link href="/face-symmetry-test/" className="text-link underline underline-offset-4">
             check the left-right pairs first
           </Link>{" "}
-          — a turned head can throw the width measurements off.
+          — a turned head can throw the width readings off before you ever compare them.
         </p>
       </section>
 
-      <section className="mt-16 max-w-3xl" id="ratio-rows">
-        <h2 className="text-3xl text-ink">Which ratio rows already show those widths</h2>
+      <section className="mt-16 max-w-3xl" id="four-width-verdicts">
+        <h2 className="text-3xl text-ink">What each of the four widths tells you</h2>
         <p className="mt-3 leading-7 text-muted">
-          Do not start another calculator. The same landmarks already feed the measure tool&rsquo;s ratio rows, and
-          those rows already show the widths you need for this face shape guide.
+          Each of the four spans casts one vote for a shape. Here is the one-sentence verdict each vote carries — the
+          landmark placement and the arithmetic behind the numbers are on the measurement page, not here.
         </p>
         <ul className="mt-5 space-y-3 leading-7 list-disc pl-5 text-ink">
           <li>
-            <strong>Face length</strong> is the vertical span in the face length / face width row. Read the length from
-            that row, not from a new line.
+            <strong>Face length</strong> — the longest span in almost every face; it only becomes decisive when it
+            towers over the widths, which pushes the read toward oblong.
           </li>
           <li>
-            <strong>Cheek width</strong> is the face-width span in that same row, and in the rows that already divide
-            by face width: outer-eye width / face width, and face width / five eye widths.
+            <strong>Cheek width</strong> — when the cheekbones are the widest of the three widths, the answer lives in
+            the oval, diamond, and round family, and the jaw check picks the member.
           </li>
           <li>
-            <strong>Forehead width</strong> is the temple-to-temple span on the landmarks those rows already use. It is
-            not a separate quiz measurement.
+            <strong>Forehead width</strong> — a forehead wider than the cheekbones points at heart; a forehead clearly
+            narrower than the cheekbones points at diamond.
           </li>
           <li>
-            <strong>Jaw width</strong> is the jaw-corner span on the same landmark set. The lower-face rows use that
-            region; read the width from the placed jaw points.
+            <strong>Jaw width</strong> — a jaw wider than both upper widths points at triangle; all three widths
+            nearly equal points at square or oblong, decided by length.
           </li>
         </ul>
         <p className="mt-5 leading-7 text-muted">
-          Bring those four readings back here. The rows compare proportions. They do not name the shape, and they do
-          not turn the photo into a score.
+          How those four spans are defined and taken — hairline to chin, temple to temple, cheekbone to cheekbone,
+          jaw corner to jaw corner — is the{" "}
+          <Link href="/face-measurements/" className="text-link underline underline-offset-4">
+            measurement page&rsquo;s job
+          </Link>
+          . This page only compares the results.
+        </p>
+      </section>
+
+      <section className="mt-16 max-w-3xl" id="ratio-in-one-line">
+        <h2 className="text-3xl text-ink">The length-to-width ratio, in one line</h2>
+        <p className="mt-3 leading-7 text-muted">
+          Face length divided by face width — most faces land between roughly 1.3 and 1.5 — is the single number that
+          separates the long shapes (oblong, oval) from the compact ones (square, round). The full algorithm, with the
+          worked example and both measuring windows, is the{" "}
+          <Link href="/face-measurements/" className="text-link underline underline-offset-4">
+            length-to-width ratio section of the measurement guide
+          </Link>
+          .
         </p>
       </section>
 
@@ -337,9 +361,9 @@ export default function FaceShapeGuidePage() {
       </section>
 
       <section className="mt-16 grid gap-4 sm:grid-cols-3">
-        <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/">
-          <h2 className="text-lg text-ink">Face calculator</h2>
-          <p className="mt-2 text-sm leading-6 text-muted">Place landmarks on one photo and get all four measurements plus eleven ratio checks.</p>
+        <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/face-measurements/">
+          <h2 className="text-lg text-ink">Face measurements</h2>
+          <p className="mt-2 text-sm leading-6 text-muted">Step-by-step landmark placement and the length-to-width ratio, by ruler or photo.</p>
         </Link>
         <Link className="block rounded-2xl border border-line p-5 hover:border-ink transition" href="/facial-thirds-test/">
           <h2 className="text-lg text-ink">Facial thirds test</h2>
